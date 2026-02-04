@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>남산케이블카 | 서울의 하늘길</title>
+    <meta name="description" content="남산케이블카를 타고 서울의 아름다운 전경을 만나보세요. 262m 상공에서 펼쳐지는 특별한 경험.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+    
+    <!-- GSAP & Lenis -->
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.0.42/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Video Background -->
+    <div class="video-container">
+        <video autoplay muted loop playsinline id="bg-video">
+            <source src="namsan_intro.mp4" type="video/mp4">
+        </video>
+        <div class="video-overlay"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="main-header">
+        <div class="header-left">
+            <img src="logo.png" alt="남산케이블카 로고" class="header-logo">
+        </div>
+        <div class="header-right">
+            <!-- Weather Widget -->
+            <div class="weather-widget">
+                <div class="weather-date" id="weather-date">2026.02.04 (화)</div>
+                <div class="weather-info">
+                    <span class="weather-icon" id="weather-icon">☀️</span>
+                    <span class="weather-temp" id="weather-temp">-3°C</span>
+                </div>
+                <div class="weather-wind" id="weather-wind">💨 북서풍 3m/s</div>
+            </div>
+            <!-- Menu Button -->
+            <button class="menu-btn" aria-label="메뉴 열기">
+                <span class="menu-line"></span>
+                <span class="menu-line"></span>
+                <span class="menu-line"></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Sidebar Menu -->
+    <div class="sidebar-overlay"></div>
+    <nav class="sidebar-menu">
+        <button class="close-btn" aria-label="메뉴 닫기">&times;</button>
+        <div class="sidebar-content">
+            <ul class="menu-list">
+                <li class="menu-item">
+                    <button class="menu-title">남산케이블카</button>
+                    <ul class="submenu">
+                        <li><a href="#">소개</a></li>
+                        <li><a href="#">역사</a></li>
+                        <li><a href="#">오시는 길</a></li>
+                    </ul>
+                </li>
+                <li class="menu-item">
+                    <button class="menu-title">이용안내</button>
+                    <ul class="submenu">
+                        <li><a href="#">운행시간</a></li>
+                        <li><a href="#">요금안내</a></li>
+                        <li><a href="#">할인정보</a></li>
+                    </ul>
+                </li>
+                <li class="menu-item">
+                    <button class="menu-title">컨텐츠모음</button>
+                    <ul class="submenu">
+                        <li><a href="#">포토갤러리</a></li>
+                        <li><a href="#">야경투어</a></li>
+                        <li><a href="#">이벤트</a></li>
+                    </ul>
+                </li>
+                <li class="menu-item">
+                    <button class="menu-title">고객센터</button>
+                    <ul class="submenu">
+                        <li><a href="#">공지사항</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">문의하기</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+        <div class="sidebar-footer">
+            <div class="social-links">
+                <a href="#" aria-label="Instagram">📷</a>
+                <a href="#" aria-label="YouTube">▶️</a>
+                <a href="#" aria-label="Facebook">📘</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Scroll Container -->
+    <div id="scroll-container">
+        <!-- ACT 1: 탑승 대기 -->
+        <section class="act" id="act-1">
+            <div class="cablecar-frame">
+                <div class="frame-border">
+                    <svg viewBox="0 0 400 300" class="frame-svg">
+                        <!-- Cable -->
+                        <line x1="0" y1="30" x2="400" y2="30" stroke="rgba(255,255,255,0.3)" stroke-width="4"/>
+                        <!-- Cable Car Body -->
+                        <rect x="100" y="50" width="200" height="180" rx="20" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="3"/>
+                        <!-- Hanger -->
+                        <line x1="200" y1="30" x2="200" y2="50" stroke="rgba(255,255,255,0.5)" stroke-width="4"/>
+                        <!-- Windows -->
+                        <rect x="120" y="80" width="160" height="120" rx="10" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+                    </svg>
+                </div>
+                <div class="frame-content">
+                    <h1 class="main-message" id="main-message">남산의 하늘길을 따라<br>서울을 만나다</h1>
+                    <p class="sub-message">스크롤하여 여정을 시작하세요</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ACT 2: 상승 시작 -->
+        <section class="act" id="act-2">
+            <div class="act-content glass-card">
+                <span class="act-label">ASCENDING</span>
+                <h2>도심 위로 떠오르는 순간</h2>
+                <p>창 밖으로 펼쳐지는 서울의 풍경<br>고층 빌딩 숲이 점점 작아집니다</p>
+            </div>
+        </section>
+
+        <!-- ACT 3: 정상 도달 -->
+        <section class="act" id="act-3">
+            <div class="act-content glass-card">
+                <span class="act-label">SUMMIT</span>
+                <h2>262m, 서울이 한눈에</h2>
+                <p>남산타워와 함께하는 360도 파노라마<br>수천만 불빛이 수놓는 야경의 향연</p>
+            </div>
+        </section>
+
+        <!-- ACT 4: 체험 가치 -->
+        <section class="act" id="act-4">
+            <div class="gallery-grid">
+                <div class="gallery-item glass-card">
+                    <img src="gallery_sunset.png" alt="석양">
+                    <div class="gallery-caption">황금빛 석양</div>
+                </div>
+                <div class="gallery-item glass-card">
+                    <img src="gallery_night_view.png" alt="야경">
+                    <div class="gallery-caption">밤의 서울</div>
+                </div>
+                <div class="gallery-item glass-card">
+                    <img src="gallery_love_locks.png" alt="사랑의 자물쇠">
+                    <div class="gallery-caption">사랑의 자물쇠</div>
+                </div>
+            </div>
+            <div class="act-content center">
+                <h2>특별한 순간을 남산에서</h2>
+            </div>
+        </section>
+
+        <!-- ACT 5: 예약 유도 -->
+        <section class="act" id="act-5">
+            <div class="cta-container glass-card">
+                <span class="act-label">EXPERIENCE</span>
+                <h2>지금 바로 탑승하세요</h2>
+                <p>잊지 못할 추억의 시작</p>
+                <a href="#" class="cta-button">티켓 예약하기</a>
+            </div>
+        </section>
+    </div>
+
+    <!-- Altitude Indicator -->
+    <div class="altitude-indicator">
+        <div class="altitude-value">
+            <span id="altitude-number">0</span>
+            <span class="altitude-unit">m</span>
+        </div>
+        <div class="altitude-bar">
+            <div class="altitude-progress" id="altitude-progress"></div>
+        </div>
+        <div class="altitude-arrow">▲</div>
+        <div class="altitude-label">스크롤 UP</div>
+    </div>
+
+    <!-- Operation Status Bar -->
+    <div class="operation-bar">
+        <div class="operation-content">
+            <span class="operation-status" id="operation-status">
+                <span class="status-dot running"></span>
+                현재 정상 운행중
+            </span>
+            <span class="operation-divider">|</span>
+            <span class="operation-hours" id="operation-hours">운행시간: 10:00 ~ 23:00</span>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
