@@ -70,14 +70,14 @@ ScrollTrigger.create({
     onUpdate: (self) => {
         const progress = self.progress;
         let newIndex = 0;
-        
+
         for (let i = messages.length - 1; i >= 0; i--) {
             if (progress >= messages[i].threshold) {
                 newIndex = i;
                 break;
             }
         }
-        
+
         if (newIndex !== currentMessageIndex) {
             currentMessageIndex = newIndex;
             gsap.to(mainMessage, {
@@ -102,7 +102,7 @@ ScrollTrigger.create({
    ============================================= */
 // ACT 2, 3 content fade in
 gsap.utils.toArray('.act-content').forEach((content) => {
-    gsap.fromTo(content, 
+    gsap.fromTo(content,
         { opacity: 0, y: 50 },
         {
             opacity: 1,
@@ -210,9 +210,9 @@ function updateWeather() {
     const now = new Date();
     const days = ['일', '월', '화', '수', '목', '금', '토'];
     const dateStr = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, '0')}.${String(now.getDate()).padStart(2, '0')} (${days[now.getDay()]})`;
-    
+
     document.getElementById('weather-date').textContent = dateStr;
-    
+
     // 실제 기상청 API 연동 전 Mock 데이터 사용
     // 현재 시간 기준으로 일관된 mock 데이터 생성
     const hour = now.getHours();
@@ -220,7 +220,7 @@ function updateWeather() {
     const tempIndex = hour % weatherData.temperatures.length;
     const windIndex = hour % weatherData.winds.length;
     const windSpeed = (hour % 5) + 1;
-    
+
     const [weatherIcon, weatherDesc] = weatherData.conditions[conditionIndex].split(' ');
     document.getElementById('weather-icon').textContent = weatherIcon;
     document.getElementById('weather-temp').textContent = `${weatherData.temperatures[tempIndex]}°C`;
@@ -241,15 +241,15 @@ function updateOperationStatus() {
     const hours = now.getHours();
     const minutes = now.getMinutes();
     const currentTime = hours * 60 + minutes;
-    
+
     // 운행시간: 10:00 ~ 23:00
     const openTime = 10 * 60; // 10:00
     const closeTime = 23 * 60; // 23:00
-    
+
     const statusElement = document.getElementById('operation-status');
     const statusDot = statusElement.querySelector('.status-dot');
     const hoursElement = document.getElementById('operation-hours');
-    
+
     if (currentTime >= openTime && currentTime < closeTime) {
         // 운행 중
         statusDot.className = 'status-dot running';
@@ -272,14 +272,14 @@ setInterval(updateOperationStatus, 60000);
 /* =============================================
    Cable Car Frame Animation
    ============================================= */
-// Subtle swaying animation for the cable car frame
-gsap.to('.frame-svg', {
-    rotation: 1,
+// Swaying animation for the cabin only (pivot at hanger top)
+gsap.to('#cabin-group', {
+    rotation: 6,
     duration: 3,
     repeat: -1,
     yoyo: true,
     ease: 'sine.inOut',
-    transformOrigin: 'center top'
+    transformOrigin: '50% 0%' // Pivot at the top of the group (hanger connection)
 });
 
 /* =============================================
@@ -289,14 +289,14 @@ const video = document.getElementById('bg-video');
 
 video.addEventListener('error', () => {
     console.warn('Video failed to load, using fallback background');
-    document.querySelector('.video-container').style.background = 
+    document.querySelector('.video-container').style.background =
         'linear-gradient(135deg, #0d1b2a 0%, #1a5f7a 50%, #2980b9 100%)';
 });
 
 // Ensure video plays on user interaction (for mobile)
 document.addEventListener('touchstart', () => {
     if (video.paused) {
-        video.play().catch(() => {});
+        video.play().catch(() => { });
     }
 }, { once: true });
 
@@ -309,19 +309,19 @@ window.addEventListener('load', () => {
         { opacity: 0, y: -30 },
         { opacity: 1, y: 0, duration: 1, delay: 0.3 }
     );
-    
+
     // Fade in cable car frame
     gsap.fromTo('.cablecar-frame',
         { opacity: 0, scale: 0.9 },
         { opacity: 1, scale: 1, duration: 1.2, delay: 0.5, ease: 'back.out(1.2)' }
     );
-    
+
     // Fade in altitude indicator
     gsap.fromTo('.altitude-indicator',
         { opacity: 0, x: 30 },
         { opacity: 1, x: 0, duration: 0.8, delay: 1 }
     );
-    
+
     // Fade in operation bar
     gsap.fromTo('.operation-bar',
         { opacity: 0, y: 30 },

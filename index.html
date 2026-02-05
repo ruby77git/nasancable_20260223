@@ -1,24 +1,26 @@
 <!DOCTYPE html>
 <html lang="ko">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>남산케이블카 | 서울의 하늘길</title>
     <meta name="description" content="남산케이블카를 타고 서울의 아름다운 전경을 만나보세요. 262m 상공에서 펼쳐지는 특별한 경험.">
-    
+
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
-    
+
     <!-- GSAP & Lenis -->
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.0.42/dist/lenis.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-    
+
     <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
     <!-- Video Background -->
     <div class="video-container">
@@ -35,13 +37,15 @@
         </div>
         <div class="header-right">
             <!-- Weather Widget -->
+            <!-- Weather Widget -->
             <div class="weather-widget">
                 <div class="weather-date" id="weather-date">2026.02.04 (화)</div>
-                <div class="weather-info">
+                <div class="weather-location">남산</div>
+                <div class="weather-main">
                     <span class="weather-icon" id="weather-icon">☀️</span>
-                    <span class="weather-temp" id="weather-temp">-3°C</span>
+                    <span class="weather-temp" id="weather-temp">-0.3°C</span>
                 </div>
-                <div class="weather-wind" id="weather-wind">💨 북서풍 3m/s</div>
+                <div class="weather-detail" id="weather-wind">바람 서북서 2.1m/s</div>
             </div>
             <!-- Menu Button -->
             <button class="menu-btn" aria-label="메뉴 열기">
@@ -106,20 +110,26 @@
         <!-- ACT 1: 탑승 대기 -->
         <section class="act" id="act-1">
             <div class="cablecar-frame">
+                <div class="main-message-wrapper">
+                    <h1 class="main-message" id="main-message">남산의 하늘길을 따라<br>서울을 만나다</h1>
+                </div>
                 <div class="frame-border">
-                    <svg viewBox="0 0 400 300" class="frame-svg">
-                        <!-- Cable -->
-                        <line x1="0" y1="30" x2="400" y2="30" stroke="rgba(255,255,255,0.3)" stroke-width="4"/>
-                        <!-- Cable Car Body -->
-                        <rect x="100" y="50" width="200" height="180" rx="20" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="3"/>
-                        <!-- Hanger -->
-                        <line x1="200" y1="30" x2="200" y2="50" stroke="rgba(255,255,255,0.5)" stroke-width="4"/>
-                        <!-- Windows -->
-                        <rect x="120" y="80" width="160" height="120" rx="10" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+                    <svg viewBox="0 0 600 400" class="frame-svg">
+                        <!-- Cable (Static, Extended) -->
+                        <line x1="0" y1="50" x2="600" y2="50" stroke="rgba(255,255,255,0.4)" stroke-width="3" />
+
+                        <!-- Cabin Group (Animated) -->
+                        <g id="cabin-group">
+                            <line x1="300" y1="50" x2="300" y2="100" stroke="rgba(255,255,255,0.6)" stroke-width="4" />
+                            <!-- Hanger -->
+                            <rect x="200" y="100" width="200" height="150" rx="20" fill="none"
+                                stroke="rgba(255,255,255,0.6)" stroke-width="4" /> <!-- Body -->
+                            <rect x="220" y="130" width="160" height="90" rx="10" fill="none"
+                                stroke="rgba(255,255,255,0.3)" stroke-width="2" /> <!-- Window -->
+                        </g>
                     </svg>
                 </div>
                 <div class="frame-content">
-                    <h1 class="main-message" id="main-message">남산의 하늘길을 따라<br>서울을 만나다</h1>
                     <p class="sub-message">스크롤하여 여정을 시작하세요</p>
                 </div>
             </div>
@@ -202,4 +212,5 @@
 
     <script src="app.js"></script>
 </body>
+
 </html>
