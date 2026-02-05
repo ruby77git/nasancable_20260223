@@ -389,8 +389,8 @@ body {
 
 #act-1 {
     justify-content: flex-end;
-    padding-bottom: 15vh;
-    /* Position at bottom */
+    padding-bottom: 5vh;
+    /* Position lower at bottom */
 }
 
 /* Glass Card Effect */
