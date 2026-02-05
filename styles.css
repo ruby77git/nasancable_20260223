@@ -387,6 +387,12 @@ body {
     padding: var(--space-xxl) var(--space-lg);
 }
 
+#act-1 {
+    justify-content: flex-end;
+    padding-bottom: 15vh;
+    /* Position at bottom */
+}
+
 /* Glass Card Effect */
 .glass-card {
     background: var(--glass-bg);
