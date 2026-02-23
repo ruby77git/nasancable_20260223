@@ -1687,7 +1687,7 @@ body {
     left: 0;
     width: 100%;
     height: 100%;
-    background-image: url('gallery_sunset.png');
+    background-image: url('resources/gallery_sunset.png');
     /* Use an existing impactful image */
     background-size: cover;
     background-position: center;
@@ -3210,7 +3210,7 @@ body {
     align-items: center;
     text-align: center;
     /* Background Image */
-    background-image: url('gallery_night_view.png');
+    background-image: url('resources/gallery_night_view.png');
     /* Using existing asset as placeholder */
     background-size: cover;
     background-position: center;

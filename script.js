@@ -145,19 +145,19 @@ const landmarkData = [
         title: "N서울타워",
         desc: "서울의 가장 높은 곳에서 만나는 360도 파노라마 뷰.<br>계절마다 옷을 갈아입는 남산의 아름다운 전경을 감상해보세요.",
         specs: "<span>도착 고도 <strong>해발 479m</strong></span> <span class='divider'>|</span> <span>탑승 시간 <strong>편도 약 3분</strong></span> <span class='divider'>|</span> <span>추천 시간 <strong>일몰 ~ 야경</strong></span>",
-        bgImage: "gallery_sunset.png"
+        bgImage: "resources/gallery_sunset.png"
     },
     {
         title: "사랑의 자물쇠",
         desc: "수많은 연인들의 약속이 깃든 로맨틱한 명소.<br>서울의 스카이라인을 배경으로 영원한 사랑을 남겨보세요.",
         specs: "<span>위치 <strong>타워 광장 T2층</strong></span> <span class='divider'>|</span> <span>특징 <strong>수만 개의 자물쇠</strong></span>",
-        bgImage: "gallery_love_locks.png"
+        bgImage: "resources/gallery_love_locks.png"
     },
     {
         title: "남산 팔각정",
         desc: "전통 건축미를 자랑하는 남산의 상징적인 휴식처.<br>이곳에서 내려다보는 서울 도심의 풍경은 그야말로 절경입니다.",
         specs: "<span>건립 <strong>1959년</strong></span> <span class='divider'>|</span> <span>용도 <strong>전통 문화 공간 및 쉼터</strong></span>",
-        bgImage: "gallery_night_view.png"
+        bgImage: "resources/gallery_night_view.png"
     }
 ];
 
