@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>이용안내 | 남산케이블카</title>
+    <meta name="description" content="남산케이블카 이용요금, 운영시간, 오시는 길, 셔틀버스 안내를 확인하세요.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- GSAP & Lenis -->
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.0.42/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <link rel="stylesheet" href="styles.css">
+    <!-- Custom Scripts/Styles specific to this page can go here if needed, but moving styles to styles.css is better -->
+
+</head>
+
+<body class="usage-page-light">
+
+    <!-- Header -->
+    <header class="main-header">
+        <div class="header-left">
+            <button class="menu-btn" aria-label="메뉴 열기">
+                <span class="menu-line"></span>
+                <span class="menu-line"></span>
+                <span class="menu-line"></span>
+            </button>
+            <!-- Logo (Image) -->
+            <a href="index.html" class="header-logo-link" aria-label="메인으로 이동">
+                <img src="logo.png" alt="남산케이블카" class="header-logo">
+            </a>
+        </div>
+
+        <nav class="header-gnb">
+            <ul class="gnb-list">
+                <li><a href="index.html">남산케이블카</a></li>
+                <li><a href="usage.html" class="active">이용안내</a></li>
+                <li><a href="contents.html">컨텐츠모음</a></li>
+                <li><a href="customer.html">고객센터</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-right">
+        </div>
+    </header>
+
+    <!-- Sidebar Menu -->
+    <div class="sidebar-overlay"></div>
+    <nav class="sidebar-menu" id="sidebar">
+        <div class="sidebar-header">
+            <span class="sidebar-title">MENU</span>
+            <button class="close-btn" onclick="toggleSidebar()">✕</button>
+        </div>
+
+        <ul class="menu-list">
+
+            <li class="menu-item">
+                <div class="menu-link" onclick="toggleSubmenu(this)">
+                    <span>남산케이블카</span>
+                    <span class="arrow-icon">▼</span>
+                </div>
+                <ul class="submenu">
+                    <li><a href="index.html#act-1" onclick="toggleSidebar()">홈 (메인)</a></li>
+                    <li><a href="index.html#act-2" onclick="toggleSidebar()">관광명소</a></li>
+                    <li><a href="index.html#act-3" onclick="toggleSidebar()">인스타그램</a></li>
+                    <li><a href="index.html#act-history" onclick="toggleSidebar()">히스토리</a></li>
+                    <li><a href="index.html#act-safety" onclick="toggleSidebar()">안전 시스템</a></li>
+                </ul>
+            </li>
+
+            <li class="menu-item">
+                <div class="menu-link" onclick="toggleSubmenu(this)">
+                    <span>이용안내</span>
+                    <span class="arrow-icon">▼</span>
+                </div>
+                <ul class="submenu">
+                    <li><a href="usage.html#section-fees" onclick="toggleSidebar()">이용요금</a></li>
+                    <li><a href="usage.html#section-hours" onclick="toggleSidebar()">운영시간</a></li>
+                    <li><a href="usage.html#section-location" onclick="toggleSidebar()">오시는 길</a></li>
+                    <li><a href="usage.html#section-shuttle" onclick="toggleSidebar()">셔틀버스 안내</a></li>
+                </ul>
+            </li>
+
+            <li class="menu-item">
+                <div class="menu-link" onclick="toggleSubmenu(this)">
+                    <span>컨텐츠 모음</span>
+                    <span class="arrow-icon">▼</span>
+                </div>
+                <ul class="submenu">
+                    <li><a href="contents.html#section-instagram" onclick="toggleSidebar()">인스타그램</a></li>
+                    <li><a href="contents.html#section-landscape" onclick="toggleSidebar()">남산 풍경</a></li>
+                    <li><a href="contents.html#section-namsan-tour" onclick="toggleSidebar()">남산 관광</a></li>
+                    <li><a href="contents.html#section-korea-tour" onclick="toggleSidebar()">대한민국 관광정보</a></li>
+                </ul>
+            </li>
+
+            <li class="menu-item">
+                <div class="menu-link" onclick="toggleSubmenu(this)">
+                    <span>고객센터</span>
+                    <span class="arrow-icon">▼</span>
+                </div>
+                <ul class="submenu">
+                    <li><a href="customer.html#section-faq" onclick="toggleSidebar()">자주 묻는 질문 (FAQ)</a></li>
+                    <li><a href="customer.html#section-notice" onclick="toggleSidebar()">공지사항</a></li>
+                    <li><a href="customer.html#section-csr" onclick="toggleSidebar()">사회공헌활동</a></li>
+                </ul>
+            </li>
+
+        </ul>
+
+        <div class="sidebar-footer">
+            <p class="sns-title"
+                style="color: rgba(255,255,255,0.5); font-size: 0.9rem; margin-bottom: 15px; padding-left: 5px;">Follow
+                Us</p>
+            <div class="social-links">
+                <a href="#" class="social-icon instagram" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-icon facebook" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social-icon naver" aria-label="Naver Blog">N</a>
+                <a href="#" class="social-icon youtube" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Content -->
+    <div id="scroll-container">
+
+        <section class="page-title-section">
+            <h1 class="page-title">이용안내</h1>
+            <p class="page-desc">남산케이블카를 더욱 편리하게 이용하는 방법</p>
+        </section>
+
+        <!-- Sticky Navigation for Sections -->
+        <div class="sticky-nav-wrapper">
+            <nav class="section-tabs">
+                <a href="#section-fees" class="tab-link active">이용요금</a>
+                <a href="#section-hours" class="tab-link">운영시간</a>
+                <a href="#section-location" class="tab-link">오시는길</a>
+                <a href="#section-shuttle" class="tab-link">셔틀버스안내</a>
+            </nav>
+        </div>
+
+        <div class="usage-content-wrapper">
+
+            <!-- 1. Usage Fees -->
+            <section id="section-fees" class="usage-section">
+                <div class="section-header">
+                    <span class="section-subtitle">TICKET PRICE</span>
+                    <h2>이용요금 안내</h2>
+                    <p>남산케이블카의 이용 요금 및 할인 혜택을 확인하세요.</p>
+                </div>
+
+                <!-- Tabs (Independent Buttons) -->
+                <div class="fee-tabs-wrapper">
+                    <div class="fee-tabs">
+                        <button class="fee-tab-btn active" data-tab="individual">개인 요금</button>
+                        <button class="fee-tab-btn" data-tab="group">단체 / 할인 요금</button>
+                    </div>
+                </div>
+
+                <div class="fee-container glass-card">
+                    <!-- Individual Tab Content -->
+                    <div class="fee-content active" id="tab-individual">
+                        <table class="usage-table responsive-table">
+                            <thead>
+                                <tr>
+                                    <th>구분</th>
+                                    <th>대인 <span class="sub-th">(만 13세 이상)</span></th>
+                                    <th>소인 <span class="sub-th">(36개월 ~ 초등학생)</span></th>
+                                    <th>우대 <span class="sub-th">(경로/유공자/장애인)</span></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>왕복</strong></td>
+                                    <td class="price">15,000원</td>
+                                    <td class="price">11,500원</td>
+                                    <td class="price">11,500원</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>편도</strong></td>
+                                    <td class="price">12,000원</td>
+                                    <td class="price">9,000원</td>
+                                    <td class="price">9,000원</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="criteria-list">
+                            <p class="criteria-item"><span class="badge">소인 기준</span> 36개월 이상 ~ 초등학생 이하</p>
+                            <p class="criteria-item"><span class="badge">우대 기준</span> 만 65세 이상, 국가유공자, 5.18 민주부상자, 장애인
+                                (본인)</p>
+                        </div>
+                    </div>
+
+                    <!-- Group Tab Content -->
+                    <div class="fee-content" id="tab-group">
+                        <div class="group-info-header">
+                            <h3>단체 및 할인 적용 안내</h3>
+                            <p>30명 이상의 단체 및 지역 주민 할인 요금입니다.</p>
+                        </div>
+                        <table class="usage-table responsive-table">
+                            <thead>
+                                <tr>
+                                    <th>구분</th>
+                                    <th>대인 단체 <span class="sub-th">(30명 이상)</span></th>
+                                    <th>소인 단체 <span class="sub-th">(30명 이상)</span></th>
+                                    <th>지역주민 <span class="sub-th">(중구, 용산구)</span></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>왕복</strong></td>
+                                    <td class="price">13,500원</td>
+                                    <td class="price">10,500원</td>
+                                    <td class="price">7,500원</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>편도</strong></td>
+                                    <td class="price">11,000원</td>
+                                    <td class="price">8,500원</td>
+                                    <td class="price">6,000원</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="criteria-list">
+                            <p class="criteria-item">* 단체 요금은 30명 이상 동시 발권 시 적용됩니다.</p>
+                            <p class="criteria-item">* <strong>지역주민 할인</strong>: 신분증(주소지 확인) 지참 필수. 본인에 한함.</p>
+                        </div>
+                    </div>
+                    <!-- Payment Alert (Reverted to Bar Style) -->
+
+                    <!-- Payment Alert (Moved Inside Fee Container) -->
+                    <div class="payment-alert-bar">
+                        <span>이용권은 <strong>현장 결제</strong>만 가능합니다</span>
+                    </div>
+                </div>
+            </section>
+        </div> ```
+
+
+        <!-- 2. Operating Hours -->
+        <section id="section-hours" class="usage-section">
+            <div class="section-header">
+                <span class="section-subtitle">OPENING HOURS</span>
+                <h2>운영시간 안내</h2>
+            </div>
+
+            <div class="hours-content-wrapper">
+                <div class="hours-intro-text">
+                    <h3 class="highlight-title">연중무휴로 365일 운행합니다.</h3>
+                    <p class="warning-text">날씨나 바람의 영향으로 운행 중단 상황이 발생할 수 있사오니,<br>오시기 전에 홈페이지에서 운행 상황 체크 부탁드립니다.</p>
+
+                    <!-- Tips placed horizontally below text -->
+                    <h4 class="tips-title">이용시간 관련 Tip</h4>
+                    <div class="tips-mini-row">
+                        <div class="tip-item">
+                            <i class="far fa-clock tip-icon"></i>
+                            <p>오후보다 <strong>오전</strong>이 한가해요.</p>
+                        </div>
+                        <div class="tip-item">
+                            <i class="fas fa-moon tip-icon"></i>
+                            <p>야간에 탑승하시면 <strong>멋진 서울의 야경</strong>을 볼 수 있어요.</p>
+                        </div>
+                        <div class="tip-item">
+                            <i class="fas fa-users tip-icon"></i>
+                            <p>주말에는 <strong>탑승 대기 시간</strong>이 길어질 수 있어요.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="hours-intro-image">
+                    <img src="gallery_sunset.png" alt="Namsan Cable Car View">
+                    <div class="image-overlay-info">
+                        <span class="overlay-label">운영시간</span>
+                        <span class="overlay-time">10:00 ~ 23:00</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Directions -->
+        <section id="section-location" class="usage-section">
+            <div class="section-header">
+                <span class="section-subtitle">DIRECTIONS</span>
+                <h2>오시는 길</h2>
+            </div>
+
+            <div class="location-wrapper">
+                <!-- Left Column: Map -->
+                <div class="location-map-col">
+                    <!-- Map Placeholder -->
+                    <img src="walk_map.gif" alt="오시는 길 지도" class="location-map-image">
+                </div>
+
+                <!-- Right Column: Transport Guide -->
+                <div class="location-info-col">
+                    <!-- 1. Walking Guide -->
+                    <div class="guide-item">
+                        <h3><i class="fas fa-walking"></i> 도보 이용 <span class="sub-text">(명동역 3번 출구)</span></h3>
+                        <ul class="guide-steps-list">
+                            <li><i class="fas fa-dot-circle"></i> 명동역 3번 출구로 나옵니다.</li>
+                            <li><i class="fas fa-dot-circle"></i> 세븐일레븐 편의점 골목으로 진입합니다.</li>
+                            <li><i class="fas fa-dot-circle"></i> 퍼시픽호텔과 GS25 편의점 사이 길로 약 7~8분 걸어오세요.</li>
+                        </ul>
+                        <p class="guide-note highlight-green">"남산케이블카 탑승 건물이 있습니다"</p>
+                    </div>
+
+                    <!-- 2. Ormi Elevator -->
+                    <div class="guide-item">
+                        <h3><i class="fas fa-elevator"></i> 남산오르미 승강기 이용 <span class="sub-text">(명동역 4번 출구)</span></h3>
+                        <ul class="guide-steps-list">
+                            <li><i class="fas fa-dot-circle"></i> 명동역 4번 출구에서 직진합니다.</li>
+                            <li><i class="fas fa-dot-circle"></i> 회현사거리에서 좌회전하세요.</li>
+                            <li><i class="fas fa-dot-circle"></i> 남산3호터널 준공기념탑 근처 승강장에 탑승하세요.</li>
+                        </ul>
+                    </div>
+
+                    <!-- 3. Car & Address -->
+                    <div class="guide-item">
+                        <h3><i class="fas fa-car"></i> 자가용 이용</h3>
+                        <div class="car-guide-group">
+                            <div class="address-emphasis-box">
+                                <span class="address-label">주소</span>
+                                <span class="address-text">서울 중구 소파로 83</span>
+                                <button class="copy-btn"
+                                    onclick="navigator.clipboard.writeText('서울 중구 소파로 83'); alert('주소가 복사되었습니다.');">복사하기</button>
+                            </div>
+                            <!-- Button Directly Below Address -->
+                            <button class="parking-btn" data-modal-target="#parking-modal">주변 주차장 보기</button>
+
+                            <p class="parking-warning">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <span>케이블카 주차장은 <strong>일반인 주차 불가</strong>합니다.<br>위 버튼을 눌러 주변 주차장을 확인해주세요.</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Shuttle Bus -->
+        <section id="section-shuttle" class="usage-section">
+            <div class="section-header">
+                <span class="section-subtitle">SHUTTLE BUS</span>
+                <h2>셔틀버스 안내</h2>
+                <p>명동역과 남산케이블카 승강장을 오가는 무료 셔틀버스입니다.</p>
+            </div>
+
+            <div class="shuttle-container glass-card">
+                <!-- 1. Route Map Image (Top) -->
+                <div class="shuttle-route-map">
+                    <img src="shuttle_img01.png" alt="셔틀버스 노선도" class="shuttle-map-image">
+                </div>
+
+                <!-- 2. Text Content (Bottom) -->
+                <div class="shuttle-content-text two-col-layout">
+                    <!-- Left Column: Key Info -->
+                    <div class="shuttle-col-left">
+                        <h3>명동역 1번 출구에서<br><span class="highlight-orange">30분마다 출발</span></h3>
+                        <div class="operation-time-box">
+                            <i class="far fa-clock"></i>
+                            <span>첫차 12:00 &nbsp;|&nbsp; 막차 20:30</span>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Details -->
+                    <div class="shuttle-col-right">
+                        <ul class="shuttle-details-list">
+                            <li>운행 시간은 남산케이블카 주차장 출발 기준입니다.</li>
+                            <li>주차장에서 ‘명동역 1번 출구’까지 약 10분 정도 소요됩니다.</li>
+                            <li class="warning-text">
+                                <strong>14시 30분, 17시 30분</strong>은 기사님 식사 시간으로 운행하지 않습니다.<br>
+                                (토요일은 17시도 운행하지 않습니다.)
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+    </div>
+    </div>
+    </section>
+
+    </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="safety-footer">
+        <div class="footer-left">
+            <p class="footer-title">남산케이블카</p>
+            <p>서울특별시 중구 소파로 83 (예장동)</p>
+            <p>Tel. 02-753-2403</p>
+            <p>Fax. 02-753-2404</p>
+            <p class="copyright">Copyright © Namsan Cable Car. All rights reserved.</p>
+        </div>
+        <div class="footer-right">
+            <a href="#" class="social-icon" aria-label="Instagram">Instagram</a>
+            <a href="#" class="social-icon" aria-label="Facebook">Facebook</a>
+            <a href="#" class="social-icon" aria-label="YouTube">YouTube</a>
+        </div>
+    </footer>
+
+    <!-- Parking Info Modal -->
+    <div id="parking-modal" class="modal-overlay" style="display: none;"> <!-- Hidden by default -->
+        <div class="modal-content parking-modal-content">
+            <span class="close-modal">&times;</span>
+            <h3>주변 주차장 안내</h3>
+            <div class="modal-table-container">
+                <table class="parking-table">
+                    <thead>
+                        <tr>
+                            <th>주차장명</th>
+                            <th>요금</th>
+                            <th>주소</th>
+                            <th>특징</th>
+                            <th>전화번호</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>라루체 웨딩홀 주차장</td>
+                            <td>기본 30분 2,000원<br>이후 15분당 1,000원</td>
+                            <td>중구 남산동 1가 산 13-6<br>중구 퇴계로 18길 46 일문빌딩</td>
+                            <td>약 100대 주차 가능<br>케이블카까지 도보 약 7분<br>평일만 가능</td>
+                            <td>766-8200</td>
+                        </tr>
+                        <tr>
+                            <td>시그너스 주차타워</td>
+                            <td>기본 30분 2,000원<br>이후 10분당 1,000원</td>
+                            <td>4호선 명동역 2번 출구 앞</td>
+                            <td>약 150대 주차 가능 (타워식)<br>도보 약 7~8분<br>주말/휴일은 20시 이후 가능</td>
+                            <td>755-3982</td>
+                        </tr>
+                        <tr>
+                            <td>남산동 공영주차장</td>
+                            <td>10분당 500원</td>
+                            <td>중구 남산동 2가 31-1<br>퇴계로 20길 2</td>
+                            <td>공영주차장 할인 적용 가능</td>
+                            <td>755-7004</td>
+                        </tr>
+                        <tr>
+                            <td>회현동 공영주차장</td>
+                            <td>10분당 500원</td>
+                            <td>중구 회현동 1가 100-266</td>
+                            <td>케이블카 인근 공영주차장</td>
+                            <td>-</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Simple Sticky Nav Logic (Inline for specific page behavior)
+        const tabs = document.querySelectorAll('.tab-link');
+        const sections = document.querySelectorAll('.usage-section');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 150) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            tabs.forEach(tab => {
+                tab.classList.remove('active');
+                if (tab.getAttribute('href').includes(current)) {
+                    tab.classList.add('active');
+                }
+            });
+        });
+
+        // Fee Tab Logic
+        const feeBtns = document.querySelectorAll('.fee-tab-btn');
+        const feeContents = document.querySelectorAll('.fee-content');
+
+        feeBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all
+                feeBtns.forEach(b => b.classList.remove('active'));
+                feeContents.forEach(c => c.classList.remove('active'));
+
+                // Add active to clicked
+                btn.classList.add('active');
+                const targetId = btn.getAttribute('data-tab');
+                document.getElementById('tab-' + targetId).classList.add('active');
+            });
+        });
+    </script>
+</body>
+
+</html>
+
+<script src="script.js"></script>

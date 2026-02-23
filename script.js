@@ -1,308 +1,225 @@
-// Initialize Lenis for smooth scrolling
-const lenis = new Lenis({
-    duration: 1.2,
-    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t))
-});
 
-function raf(time) {
-    lenis.raf(time);
-    requestAnimationFrame(raf);
-}
+// =============================================
+// Scroll Spy Navigator Logic (Updated)
+// =============================================
+// Global functions for Sidebar (called via onclick HTML attributes)
+window.toggleSidebar = function () {
+    const sidebar = document.getElementById('sidebar');
+    if (sidebar) sidebar.classList.toggle('active');
+};
 
-requestAnimationFrame(raf);
+window.toggleSubmenu = function (element) {
+    // Navigate up to the menu item container to find related elements
+    const menuItem = element.closest('.menu-item');
+    if (!menuItem) return;
 
-// Register GSAP ScrollTrigger
-gsap.registerPlugin(ScrollTrigger);
-
-// Loading Animation
-window.addEventListener('load', () => {
-    const loader = document.getElementById('loader');
-    const logo = document.querySelector('.loader-logo');
-
-    // Initial State: Bottom Left, Small
-    gsap.set(logo, {
-        xPercent: -50,
-        yPercent: 50,
-        left: '10%',
-        bottom: '10%',
-        scale: 0.5,
-        rotation: -30, // Align with line
-        autoAlpha: 1
-    });
-
-    const tl = gsap.timeline({
-        onComplete: () => {
-            gsap.to(loader, {
-                opacity: 0,
-                duration: 0.5,
-                onComplete: () => loader.style.display = 'none'
-            });
-            gsap.from('.reveal-text', {
-                y: 100,
-                opacity: 0,
-                duration: 1.5,
-                stagger: 0.2,
-                ease: 'power4.out'
-            });
-            gsap.to('.reveal-img', {
-                opacity: 1,
-                x: 0,
-                duration: 1.5,
-                ease: 'power4.out',
-                delay: 0.5
-            });
+    // Close other open submenus (Accordion behavior)
+    document.querySelectorAll('.menu-item.open').forEach(openItem => {
+        if (openItem !== menuItem) {
+            openItem.classList.remove('open');
         }
     });
 
-    // Reset position logic to be calculated from a specific start point for GSAP control
-    // Actually, x/y is relative to current element position if we use gsap.to
-    // But let's use global calculating for 'window.innerWidth'
+    // Toggle current
+    menuItem.classList.toggle('open');
+};
 
-    // We want to move visualy to top right.
-    // The logo is currently at left: 10%, bottom: 10%.
-    // To move to top right (approx right:10%, top:10%), we calculate distance.
+document.addEventListener('DOMContentLoaded', () => {
+    // Attach Sidebar Toggle to Menu Button
+    const menuBtn = document.querySelector('.menu-btn');
+    if (menuBtn) {
+        menuBtn.addEventListener('click', window.toggleSidebar);
+    }
 
-    tl.to(logo, {
-        left: '90%',
-        bottom: '90%',
-        scale: 1.5, // Grow
-        duration: 2.5,
-        ease: "power1.inOut"
-    }, 0);
+    // Select specific sections for the customized navigation
+    const sections = document.querySelectorAll("#act-1, #act-2, #act-3, #act-history, #act-safety");
+    const navDots = document.querySelectorAll(".nav-dot");
+    const progressLine = document.getElementById("nav-progress");
+    const marker = document.getElementById("nav-marker");
 
-    // Subtle shake
-    tl.to(logo, {
-        rotation: -28, // Slight wobble from -30
-        duration: 0.25,
-        yoyo: true,
-        repeat: 9,
-        ease: "sine.inOut"
-    }, 0);
-});
+    // Scroll Detection Options
+    const observerOptions = {
+        root: null,
+        rootMargin: "-40% 0px -60% 0px", // Adjusted significantly to prevent early triggering. Top 40% hidden, Bottom 60% hidden = precise middle band check.
+        threshold: 0
+    };
 
-// Altitude Counter Animation
-// Map scroll progress to altitude (0m -> 475m)
-const maxAltitude = 475;
-const altitudeDisplay = document.getElementById('altitude-value');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const currentId = entry.target.getAttribute("id");
 
-ScrollTrigger.create({
-    trigger: '#scroll-container',
-    start: 'top top',
-    end: 'bottom bottom',
-    onUpdate: (self) => {
-        const altitude = Math.floor(self.progress * maxAltitude);
-        altitudeDisplay.textContent = altitude;
+                // Find matching dot
+                const activeDot = document.querySelector(`.nav-dot[href="#${currentId}"]`);
+
+                if (activeDot) {
+                    // 1. Reset all
+                    navDots.forEach(dot => dot.classList.remove("active"));
+
+                    // 2. Activate current
+                    activeDot.classList.add("active");
+
+                    // 3. Move Marker & Fill Line
+                    const index = parseInt(activeDot.getAttribute("data-index"));
+                    const totalDots = navDots.length - 1;
+                    const percent = (index / totalDots) * 100;
+
+                    if (progressLine) progressLine.style.height = `${percent}%`;
+                    if (marker) marker.style.top = `${percent}%`;
+
+                    // 4. Update Altitude Text
+                    const altitudes = ["해발 100m", "해발 145m", "해발 190m", "해발 235m", "해발 262m"];
+                    const altitudeEl = document.getElementById("nav-altitude");
+                    if (altitudeEl && altitudes[index]) {
+                        altitudeEl.textContent = altitudes[index];
+                    }
+                }
+            }
+        });
+    }, observerOptions);
+
+    sections.forEach(section => observer.observe(section));
+
+    // Sidebar Scroll Spy Integration
+    const sidebarObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const currentId = entry.target.getAttribute("id");
+
+                // 1. Sidebar Link Highlight
+                const sidebarLink = document.querySelector(`.sidebar-menu a[href="#${currentId}"]`);
+
+                if (sidebarLink) {
+                    // Reset all sidebar links
+                    document.querySelectorAll('.sidebar-menu a').forEach(link => link.style.color = '');
+                    document.querySelectorAll('.sidebar-menu .menu-item').forEach(item => item.classList.remove('open'));
+
+                    // Highlight current link
+                    sidebarLink.style.color = '#ffc107'; // Active color
+
+                    // Open parent menu item
+                    const parentMenuItem = sidebarLink.closest('.menu-item');
+                    if (parentMenuItem) {
+                        parentMenuItem.classList.add('open');
+                    }
+                }
+            }
+        });
+    }, observerOptions);
+
+    // Observe sections for sidebar as well
+    sections.forEach(section => sidebarObserver.observe(section));
+
+    // Smooth Scroll Click Handler
+    navDots.forEach(dot => {
+        dot.addEventListener('click', (e) => {
+            e.preventDefault();
+            const targetId = dot.getAttribute('href').substring(1); // remove #
+            const targetSection = document.getElementById(targetId);
+
+            if (targetSection) {
+                if (window.lenis) {
+                    window.lenis.scrollTo(targetSection);
+                } else {
+                    targetSection.scrollIntoView({ behavior: 'smooth' });
+                }
+            }
+        });
+    });
+    // Display Current Date
+    const dateDisplay = document.getElementById('current-date-display');
+    if (dateDisplay) {
+        const now = new Date();
+        const year = now.getFullYear();
+        const month = String(now.getMonth() + 1).padStart(2, '0');
+        const day = String(now.getDate()).padStart(2, '0');
+        dateDisplay.innerText = `${year}.${month}.${day}`;
     }
 });
 
-// Act 2: Cable Car Ascent Effect
-// As we scroll through Act 2, move the background down faster to simulate going up
-gsap.to('#act-2 .bg-layer', {
-    scrollTrigger: {
-        trigger: '#act-2',
-        start: 'top bottom',
-        end: 'bottom top',
-        scrub: true
+// =============================================
+// Landmark Fullscreen Navigation Logic
+// =============================================
+const landmarkData = [
+    {
+        title: "N서울타워",
+        desc: "서울의 가장 높은 곳에서 만나는 360도 파노라마 뷰.<br>계절마다 옷을 갈아입는 남산의 아름다운 전경을 감상해보세요.",
+        specs: "<span>도착 고도 <strong>해발 479m</strong></span> <span class='divider'>|</span> <span>탑승 시간 <strong>편도 약 3분</strong></span> <span class='divider'>|</span> <span>추천 시간 <strong>일몰 ~ 야경</strong></span>",
+        bgImage: "gallery_sunset.png"
     },
-    y: 100, // Move down slowly (gentle parallax)
-    scale: 1.05 // Very subtle zoom
-});
-
-// Act 3: Panorama Fade In
-gsap.to('.bg-panorama', {
-    scrollTrigger: {
-        trigger: '#act-3',
-        start: 'top center',
-        end: 'center center',
-        scrub: true
+    {
+        title: "사랑의 자물쇠",
+        desc: "수많은 연인들의 약속이 깃든 로맨틱한 명소.<br>서울의 스카이라인을 배경으로 영원한 사랑을 남겨보세요.",
+        specs: "<span>위치 <strong>타워 광장 T2층</strong></span> <span class='divider'>|</span> <span>특징 <strong>수만 개의 자물쇠</strong></span>",
+        bgImage: "gallery_love_locks.png"
     },
-    opacity: 1
-});
-
-// Act 4: Gallery Stagger
-gsap.from('.gallery-item', {
-    scrollTrigger: {
-        trigger: '#act-4',
-        start: 'top 80%'
-    },
-    y: 100,
-    opacity: 0,
-    duration: 1,
-    stagger: 0.2,
-    ease: 'power2.out'
-});
-
-// Time Slider Logic (Day/Night Mode)
-const timeSlider = document.getElementById('time-slider');
-const body = document.body;
-
-// Attributes for time display
-const timeDisplay = document.createElement('div');
-timeDisplay.id = 'time-display';
-timeDisplay.style.cssText = 'position: absolute; top: -30px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.5); padding: 2px 8px; border-radius: 4px; font-size: 0.8rem; color: #fff; opacity: 0; transition: opacity 0.3s;';
-document.querySelector('.time-slider-wrapper').appendChild(timeDisplay);
-document.querySelector('.time-slider-wrapper').style.position = 'relative';
-
-document.querySelector('.time-slider-wrapper').addEventListener('mouseenter', () => timeDisplay.style.opacity = '1');
-document.querySelector('.time-slider-wrapper').addEventListener('mouseleave', () => timeDisplay.style.opacity = '0');
-
-// Time Phases: Dawn(06:00) -> Morning(09:00) -> Noon(12:00) -> Afternoon(17:00) -> Night(20:00+)
-// Mapping 0-100 to approx 24 hours? 
-// Let's keep 0-100 scale but map realistic times to it for the visual check.
-// 0 = 00:00, 50 = 12:00, 100 = 24:00 might be easier.
-
-// Improved Colors for Phases
-const phases = [
-    { percent: 0, top: '#0F2027', bottom: '#203A43', label: '00:00' },    // Midnight
-    { percent: 25, top: '#76b852', bottom: '#8DC26F', label: '06:00' },    // Dawn (Greenish/Fresh)
-    { percent: 40, top: '#87CEEB', bottom: '#E0F7FA', label: '10:00' },    // Morning
-    { percent: 50, top: '#4FACFE', bottom: '#00F2FE', label: '12:00' },    // Noon (Very Bright)
-    { percent: 70, top: '#FF512F', bottom: '#DD2476', label: '17:00' },    // Sunset
-    { percent: 85, top: '#2C3E50', bottom: '#4CA1AF', label: '20:00' },    // Evening
-    { percent: 100, top: '#0F2027', bottom: '#203A43', label: '24:00' }     // Midnight
+    {
+        title: "남산 팔각정",
+        desc: "전통 건축미를 자랑하는 남산의 상징적인 휴식처.<br>이곳에서 내려다보는 서울 도심의 풍경은 그야말로 절경입니다.",
+        specs: "<span>건립 <strong>1959년</strong></span> <span class='divider'>|</span> <span>용도 <strong>전통 문화 공간 및 쉼터</strong></span>",
+        bgImage: "gallery_night_view.png"
+    }
 ];
 
-// Helper to find range
-function getPhase(p) {
-    for (let i = 0; i < phases.length - 1; i++) {
-        if (p >= phases[i].percent && p <= phases[i + 1].percent) {
-            return [phases[i], phases[i + 1]];
+// 명소 변경 함수 (UI 업데이트 + 타이머 리셋)
+window.changeLandmark = function (index) {
+    // 인덱스 범위 체크 및 순환
+    if (index >= landmarkData.length) index = 0;
+    if (index < 0) index = landmarkData.length - 1;
+
+    // 현재 인덱스 업데이트
+    currentLandmarkIndex = index;
+
+    // UI 업데이트
+    updateLandmarkUI(currentLandmarkIndex);
+
+    // 타이머 리셋 (자동 롤링 재시작)
+    resetLandmarkTimer();
+};
+
+// 실제 UI 변경 로직
+function updateLandmarkUI(index) {
+    const data = landmarkData[index];
+
+    const titleEl = document.getElementById("lm-title");
+    const descEl = document.getElementById("lm-desc");
+    const specsEl = document.getElementById("lm-specs");
+    const bgEl = document.getElementById("landmark-bg");
+
+    if (titleEl) titleEl.innerHTML = data.title;
+    if (descEl) descEl.innerHTML = data.desc;
+    if (specsEl) specsEl.innerHTML = data.specs;
+
+    // Use specific ID or class for background image if needed, but styling directly works
+    if (bgEl) bgEl.style.backgroundImage = `url('${data.bgImage}')`;
+
+    // Update Active Class on Menu Buttons
+    const menuBtns = document.querySelectorAll("#lm-menu .menu-btn"); // Scope to landmark menu
+    menuBtns.forEach((btn, i) => {
+        if (i === index) {
+            btn.classList.add("active");
+        } else {
+            btn.classList.remove("active");
         }
-    }
-    return [phases[0], phases[1]]; // Fallback
-}
-
-function updateTime(percent) {
-    const [start, end] = getPhase(percent);
-    const range = end.percent - start.percent;
-    const progress = (percent - start.percent) / range; // 0 to 1 within current phase
-
-    const top = gsap.utils.interpolate(start.top, end.top, progress);
-    const bottom = gsap.utils.interpolate(start.bottom, end.bottom, progress);
-
-    // Update CSS variables directly for background
-    document.documentElement.style.setProperty('--sky-top', top);
-    document.documentElement.style.setProperty('--sky-bottom', bottom);
-
-    // Calculate pseudo-time string
-    // Map 0-100 to 0-24 hours
-    const totalMinutes = (percent / 100) * 24 * 60;
-    const hrs = Math.floor(totalMinutes / 60);
-    const mins = Math.floor(totalMinutes % 60);
-    const timeStr = `${hrs.toString().padStart(2, '0')}:${mins.toString().padStart(2, '0')}`;
-    timeDisplay.textContent = timeStr;
-
-    // Toggle Night Theme class
-    // Night is roughly 20:00 (83%) to 06:00 (25%)
-    // Simplified: Dark if percent > 75 or percent < 20
-    if (percent > 75 || percent < 20) {
-        body.classList.add('theme-night');
-        body.classList.remove('theme-day');
-    } else {
-        body.classList.add('theme-day');
-        body.classList.remove('theme-night');
-    }
-
-    // Update Operation Status based on simulated time
-    updateOperationStatus(hrs);
-}
-
-timeSlider.addEventListener('input', (e) => {
-    const val = parseFloat(e.target.value);
-    updateTime(val);
-});
-
-// Initialize with Real Time
-const now = new Date();
-// Use user-provided current time logic or just local system time?
-// User metadata says current time is provided.
-// "The current local time is: ..." 
-// We will just use new Date() client-side which equates to user's time.
-const currentHrs = now.getHours();
-const currentMins = now.getMinutes();
-const currentPercent = ((currentHrs * 60 + currentMins) / (24 * 60)) * 100;
-
-timeSlider.value = currentPercent;
-updateTime(currentPercent);
-
-// --- Modal Logic ---
-const modal = document.getElementById('gallery-modal');
-const modalTitle = document.getElementById('modal-title');
-const modalDesc = document.getElementById('modal-desc');
-const closeBtn = document.querySelector('.modal-close');
-const galleryItems = document.querySelectorAll('.gallery-item');
-
-galleryItems.forEach(item => {
-    item.addEventListener('click', () => {
-        const title = item.dataset.title;
-        const desc = item.dataset.desc;
-
-        modalTitle.textContent = title;
-        modalDesc.textContent = desc;
-
-        modal.classList.add('active');
     });
-});
-
-closeBtn.addEventListener('click', () => {
-    modal.classList.remove('active');
-});
-
-modal.addEventListener('click', (e) => {
-    if (e.target === modal) {
-        modal.classList.remove('active');
-    }
-});
-
-// Button Hover Effects (Magnetic effect could be added here if desired)
-
-// --- Weather Widget Logic ---
-const widgetDateDiff = document.getElementById('widget-date');
-// Set today's date
-const today = new Date();
-const formattedDate = `${today.getFullYear()}년 ${String(today.getMonth() + 1).padStart(2, '0')}월 ${String(today.getDate()).padStart(2, '0')}일`;
-widgetDateDiff.textContent = formattedDate;
-
-// --- Operation Status Logic ---
-const operationText = document.getElementById('operation-text');
-const operationBar = document.querySelector('.operation-bar');
-
-function updateOperationStatus(hrs) {
-    // Operation hours: 10:00 ~ 23:00
-    if (hrs >= 10 && hrs < 23) {
-        operationText.innerHTML = "케이블카 <span class='status-highlight'>정상 운행</span>중입니다.";
-        operationBar.classList.remove('closed');
-    } else {
-        operationText.innerHTML = "케이블카 <span class='status-highlight'>운행 종료</span>되었습니다.";
-        operationBar.classList.add('closed');
-    }
 }
 
-// --- Sidebar Menu Logic ---
-// --- Sidebar Menu Logic ---
-document.addEventListener('DOMContentLoaded', () => {
-    const menuBtn = document.querySelector('.menu-btn');
-    const sidebarCloseBtn = document.querySelector('.sidebar-menu .close-btn');
-    const sidebar = document.querySelector('.sidebar-menu');
-    const overlay = document.querySelector('.sidebar-overlay');
-    const menuItems = document.querySelectorAll('.menu-item');
+// Auto-Rotation Logic
+let currentLandmarkIndex = 0;
+let landmarkTimer;
 
-    function toggleMenu() {
-        if (!sidebar || !overlay) return;
+function startLandmarkRotation() {
+    landmarkTimer = setInterval(() => {
+        let nextIndex = (currentLandmarkIndex + 1) % landmarkData.length;
+        currentLandmarkIndex = nextIndex;
+        updateLandmarkUI(currentLandmarkIndex);
+    }, 5000);
+}
 
-        sidebar.classList.toggle('active');
-        overlay.classList.toggle('active');
+function resetLandmarkTimer() {
+    clearInterval(landmarkTimer);
+    startLandmarkRotation();
+}
 
-        // Staggered Animation for Items
-        if (sidebar.classList.contains('active')) {
-            gsap.fromTo(menuItems,
-                { x: -50, opacity: 0 },
-                { x: 0, opacity: 1, duration: 0.5, stagger: 0.1, delay: 0.2, ease: "power2.out" }
-            );
-        }
-    }
-
-    if (menuBtn) menuBtn.addEventListener('click', toggleMenu);
-    if (sidebarCloseBtn) sidebarCloseBtn.addEventListener('click', toggleMenu);
-    if (overlay) overlay.addEventListener('click', toggleMenu);
-});
+// Initial Start
+startLandmarkRotation();

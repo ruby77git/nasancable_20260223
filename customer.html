@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>고객센터 | 남산케이블카</title>
+    <meta name="description" content="남산케이블카의 FAQ와 공지사항을 확인하세요.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- GSAP & Lenis -->
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.0.42/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="customer.css">
+</head>
+
+<body class="usage-page-light">
+
+    <!-- Header -->
+    <header class="main-header">
+        <div class="header-left">
+            <button class="menu-btn" aria-label="메뉴 열기">
+                <span class="menu-line"></span>
+                <span class="menu-line"></span>
+                <span class="menu-line"></span>
+            </button>
+            <!-- Logo (Image) -->
+            <a href="index.html" class="header-logo-link" aria-label="메인으로 이동">
+                <img src="logo.png" alt="남산케이블카" class="header-logo">
+            </a>
+        </div>
+
+        <nav class="header-gnb">
+            <ul class="gnb-list">
+                <li><a href="index.html">남산케이블카</a></li>
+                <li><a href="usage.html">이용안내</a></li>
+                <li><a href="contents.html">컨텐츠모음</a></li>
+                <li><a href="customer.html" class="active">고객센터</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-right">
+        </div>
+    </header>
+
+    <!-- Sidebar Menu -->
+    <div class="sidebar-overlay"></div>
+    <nav class="sidebar-menu" id="sidebar">
+        <div class="sidebar-header">
+            <span class="sidebar-title">MENU</span>
+            <button class="close-btn" onclick="toggleSidebar()">✕</button>
+        </div>
+
+        <ul class="menu-list">
+            <li class="menu-item">
+                <div class="menu-link" onclick="toggleSubmenu(this)">
+                    <a href="index.html" class="menu-category-link">남산케이블카</a>
+                    <div class="arrow-wrapper">
+                        <i class="arrow-icon">▼</i>
+                    </div>
+                </div>
+                <ul class="submenu">
+                    <li><a href="index.html#act-1" onclick="toggleSidebar()">홈</a></li>
+                    <li><a href="index.html#act-2" onclick="toggleSidebar()">관광명소</a></li>
+                    <li><a href="index.html#act-3" onclick="toggleSidebar()">인스타그램</a></li>
+                    <li><a href="index.html#act-history" onclick="toggleSidebar()">히스토리</a></li>
+                    <li><a href="index.html#act-safety" onclick="toggleSidebar()">안전섹션</a></li>
+                </ul>
+            </li>
+
+            <li class="menu-item">
+                <div class="menu-link" onclick="toggleSubmenu(this)">
+                    <a href="usage.html" class="menu-category-link">이용안내</a>
+                    <div class="arrow-wrapper">
+                        <i class="arrow-icon">▼</i>
+                    </div>
+                </div>
+                <ul class="submenu">
+                    <li><a href="usage.html#section-fees" onclick="toggleSidebar()">이용요금</a></li>
+                    <li><a href="usage.html#section-hours" onclick="toggleSidebar()">운영시간</a></li>
+                    <li><a href="usage.html#section-location" onclick="toggleSidebar()">오시는길</a></li>
+                    <li><a href="usage.html#section-shuttle" onclick="toggleSidebar()">셔틀버스안내</a></li>
+                </ul>
+            </li>
+
+            <li class="menu-item">
+                <div class="menu-link" onclick="toggleSubmenu(this)">
+                    <a href="contents.html" class="menu-category-link">컨텐츠모음</a>
+                    <div class="arrow-wrapper">
+                        <i class="arrow-icon">▼</i>
+                    </div>
+                </div>
+                <ul class="submenu">
+                    <li><a href="contents.html#section-instagram" onclick="toggleSidebar()">인스타그램</a></li>
+                    <li><a href="contents.html#section-landscape" onclick="toggleSidebar()">남산풍경</a></li>
+                    <li><a href="contents.html#section-namsan-tour" onclick="toggleSidebar()">남산관광</a></li>
+                    <li><a href="contents.html#section-korea-tour" onclick="toggleSidebar()">대한민국 관광정보</a></li>
+                </ul>
+            </li>
+
+            <li class="menu-item">
+                <div class="menu-link" onclick="toggleSubmenu(this)">
+                    <a href="customer.html" class="menu-category-link">고객센터</a>
+                    <div class="arrow-wrapper">
+                        <i class="arrow-icon">▼</i>
+                    </div>
+                </div>
+                <ul class="submenu">
+                    <li><a href="customer.html#section-faq" onclick="toggleSidebar()">FAQ (자주묻는질문)</a></li>
+                    <li><a href="customer.html#section-notice" onclick="toggleSidebar()">공지사항</a></li>
+                    <li><a href="customer.html#section-csr" onclick="toggleSidebar()">사회공헌활동</a></li>
+                </ul>
+            </li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <div class="social-links">
+                <a href="#" class="social-icon instagram" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-icon facebook" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social-icon naver" aria-label="Naver Blog">N</a>
+                <a href="#" class="social-icon youtube" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Content -->
+    <div id="scroll-container">
+
+        <section class="page-title-section">
+            <h1 class="page-title">고객센터</h1>
+            <p class="page-desc">자주 묻는 질문과 남산케이블카의 새로운 소식을 확인하세요.</p>
+        </section>
+
+        <!-- Sticky Navigation for Sections -->
+        <div class="sticky-nav-wrapper">
+            <nav class="section-tabs">
+                <a href="#section-faq" class="tab-link active">FAQ (자주묻는질문)</a>
+                <a href="#section-notice" class="tab-link">공지사항</a>
+                <a href="#section-csr" class="tab-link">사회공헌활동</a>
+            </nav>
+        </div>
+
+        <div class="usage-content-wrapper">
+
+            <!-- 1. FAQ Section -->
+            <section id="section-faq" class="usage-section">
+                <div class="section-header">
+                    <span class="section-subtitle">FAQ</span>
+                    <h2>자주 묻는 질문</h2>
+                </div>
+
+                <div class="faq-container">
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>Q. 케이블카 탑승 예약이 가능한가요?</span>
+                            <span class="faq-icon"><i class="fas fa-chevron-down"></i></span>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                케이블카는 현장 발권만 가능하며, 예약 시스템은 운영하고 있지 않습니다. 이용 당일 매표소에서 티켓을 구매해주시기 바랍니다.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>Q. 주차 요금은 어떻게 되나요?</span>
+                            <span class="faq-icon"><i class="fas fa-chevron-down"></i></span>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                남산케이블카 주차장은 유료로 운영됩니다. (기본 30분 2,400원 / 추가 10분당 800원) 케이블카 이용 시 30분 무료 주차권을 제공해 드립니다.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>Q. 반려동물과 함께 탑승할 수 있나요?</span>
+                            <span class="faq-icon"><i class="fas fa-chevron-down"></i></span>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                애완동물은 전용 케이지(이동장)에 넣은 경우에만 탑승이 가능합니다. 다른 승객들의 불편을 최소화하기 위해 협조 부탁드립니다.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>Q. 유모차나 휠체어 이용이 가능한가요?</span>
+                            <span class="faq-icon"><i class="fas fa-chevron-down"></i></span>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                네, 탑승 가능합니다. 승강장에 엘리베이터가 설치되어 있어 이동이 편리하며, 탑승 시 직원의 도움을 받으실 수 있습니다. 다만, 혼잡 시에는 대기 시간이
+                                길어질 수 있습니다.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>Q. 우천 시에도 운행하나요?</span>
+                            <span class="faq-icon"><i class="fas fa-chevron-down"></i></span>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                네, 비가 와도 정상 운행합니다. 단, 강풍이나 천재지변 등으로 안전에 우려가 있을 경우 운행이 일시 중단될 수 있습니다.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. Notice Section -->
+            <section id="section-notice" class="usage-section">
+                <div class="section-header">
+                    <span class="section-subtitle">NOTICE</span>
+                    <h2>공지사항</h2>
+                </div>
+
+                <div class="notice-container">
+                    <table class="notice-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 10%;">번호</th>
+                                <th style="width: 60%;">제목</th>
+                                <th style="width: 15%;">작성일</th>
+                                <th style="width: 15%;">분류</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>5</td>
+                                <td class="text-left">
+                                    <a href="#" class="notice-link">2026년 설 연휴 정상 운행 안내</a>
+                                    <span class="notice-badge important">HOT</span>
+                                </td>
+                                <td>2026-02-01</td>
+                                <td><span class="notice-badge normal">안내</span></td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td class="text-left">
+                                    <a href="#" class="notice-link">안전 점검으로 인한 조기 운행 종료 (2월 15일)</a>
+                                </td>
+                                <td>2026-01-28</td>
+                                <td><span class="notice-badge normal">점검</span></td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td class="text-left">
+                                    <a href="#" class="notice-link">셔틀버스 운행 시간 변경 안내</a>
+                                </td>
+                                <td>2026-01-15</td>
+                                <td><span class="notice-badge normal">안내</span></td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td class="text-left">
+                                    <a href="#" class="notice-link">남산케이블카 홈페이지 리뉴얼 오픈 이벤트</a>
+                                </td>
+                                <td>2026-01-01</td>
+                                <td><span class="notice-badge important">이벤트</span></td>
+                            </tr>
+                            <tr>
+                                <td>1</td>
+                                <td class="text-left">
+                                    <a href="#" class="notice-link">2025년 이용 요금 조정 안내</a>
+                                </td>
+                                <td>2025-12-20</td>
+                                <td><span class="notice-badge normal">공지</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="pagination">
+                        <a href="#" class="page-btn"><i class="fas fa-angle-double-left"></i></a>
+                        <a href="#" class="page-btn"><i class="fas fa-angle-left"></i></a>
+                        <a href="#" class="page-btn active">1</a>
+                        <a href="#" class="page-btn">2</a>
+                        <a href="#" class="page-btn">3</a>
+                        <a href="#" class="page-btn"><i class="fas fa-angle-right"></i></a>
+                        <a href="#" class="page-btn"><i class="fas fa-angle-double-right"></i></a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. Social Contribution (CSR) Section -->
+            <section id="section-csr" class="usage-section">
+                <div class="section-header">
+                    <span class="section-subtitle">CSR</span>
+                    <h2>사회공헌활동</h2>
+                    <p class="section-desc-light">남산케이블카는 지역사회와 함께 성장하며 사랑을 나눕니다.</p>
+                </div>
+
+                <div class="csr-grid-layout"
+                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-top: 30px;">
+                    <!-- Activity 1 -->
+                    <div class="csr-card"
+                        style="background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05); transition: transform 0.3s ease;">
+                        <div class="csr-img"
+                            style="height: 200px; background: #f8f9fa; display: flex; align-items: center; justify-content: center; color: #adb5bd;">
+                            <i class="fas fa-hand-holding-heart" style="font-size: 3rem;"></i>
+                        </div>
+                        <div class="csr-content" style="padding: 25px;">
+                            <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 10px; color: #333;">지역사회 나눔
+                            </h3>
+                            <p style="color: #666; font-size: 0.95rem; line-height: 1.6;">소외된 이웃에게 따뜻한 온정을 전하며 지역 사회와 함께
+                                성장합니다.</p>
+                        </div>
+                    </div>
+
+                    <!-- Activity 2 -->
+                    <div class="csr-card"
+                        style="background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05); transition: transform 0.3s ease;">
+                        <div class="csr-img"
+                            style="height: 200px; background: #f8f9fa; display: flex; align-items: center; justify-content: center; color: #adb5bd;">
+                            <i class="fas fa-seedling" style="font-size: 3rem;"></i>
+                        </div>
+                        <div class="csr-content" style="padding: 25px;">
+                            <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 10px; color: #333;">환경보호 활동
+                            </h3>
+                            <p style="color: #666; font-size: 0.95rem; line-height: 1.6;">남산의 자연을 지키기 위한 정화 활동과 친환경 캠페인을
+                                지속합니다.</p>
+                        </div>
+                    </div>
+
+                    <!-- Activity 3 -->
+                    <div class="csr-card"
+                        style="background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05); transition: transform 0.3s ease;">
+                        <div class="csr-img"
+                            style="height: 200px; background: #f8f9fa; display: flex; align-items: center; justify-content: center; color: #adb5bd;">
+                            <i class="fas fa-user-graduate" style="font-size: 3rem;"></i>
+                        </div>
+                        <div class="csr-content" style="padding: 25px;">
+                            <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 10px; color: #333;">장학 지원 사업
+                            </h3>
+                            <p style="color: #666; font-size: 0.95rem; line-height: 1.6;">미래를 이끌어갈 청소년들을 위한 장학금을 지원하여 꿈을
+                                응원합니다.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="safety-footer">
+        <div class="footer-left">
+            <p class="footer-title">남산케이블카</p>
+            <p>서울특별시 중구 소파로 83 (예장동)</p>
+            <p>Tel. 02-753-2403</p>
+            <p>Fax. 02-753-2404</p>
+            <p class="copyright">Copyright © Namsan Cable Car. All rights reserved.</p>
+        </div>
+        <div class="footer-right">
+            <a href="#" class="social-icon" aria-label="Instagram">Instagram</a>
+            <a href="#" class="social-icon" aria-label="Facebook">Facebook</a>
+            <a href="#" class="social-icon" aria-label="YouTube">YouTube</a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Simple Sticky Nav Logic (Inline for specific page behavior)
+        const tabs = document.querySelectorAll('.tab-link');
+        const sections = document.querySelectorAll('.usage-section');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 150) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            tabs.forEach(tab => {
+                tab.classList.remove('active');
+                if (tab.getAttribute('href').includes(current)) {
+                    tab.classList.add('active');
+                }
+            });
+        });
+
+        // FAQ Accordion Logic
+        const questions = document.querySelectorAll('.faq-question');
+        questions.forEach(q => {
+            q.addEventListener('click', () => {
+                // Toggle active class
+                q.classList.toggle('active');
+
+                // Toggle panel
+                const answer = q.nextElementSibling;
+                if (q.classList.contains('active')) {
+                    answer.style.maxHeight = answer.scrollHeight + "px";
+                } else {
+                    answer.style.maxHeight = null;
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
+
+<script src="script.js"></script>

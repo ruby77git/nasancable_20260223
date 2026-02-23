@@ -13,6 +13,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
 
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
     <!-- GSAP & Lenis -->
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.0.42/dist/lenis.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
@@ -30,77 +33,183 @@
         <div class="video-overlay"></div>
     </div>
 
+    <!-- Sidebar Menu (New) -->
+    <nav class="sidebar-menu" id="sidebar">
+        <div class="sidebar-header">
+            <span class="sidebar-title">MENU</span>
+            <button class="close-btn" onclick="toggleSidebar()">✕</button>
+        </div>
+
+        <ul class="menu-list">
+            <li class="menu-item">
+                <div class="menu-link" onclick="toggleSubmenu(this)">
+                    <span>남산케이블카</span>
+                    <i class="arrow-icon">▼</i>
+                </div>
+                <ul class="submenu">
+                    <li><a href="#act-1" onclick="toggleSidebar()">홈</a></li>
+                    <li><a href="#act-2" onclick="toggleSidebar()">관광명소</a></li>
+                    <li><a href="#act-3" onclick="toggleSidebar()">인스타그램</a></li>
+                    <li><a href="#act-history" onclick="toggleSidebar()">히스토리</a></li>
+                    <li><a href="#act-safety" onclick="toggleSidebar()">안전섹션</a></li>
+                </ul>
+            </li>
+
+            <li class="menu-item">
+                <div class="menu-link" onclick="toggleSubmenu(this)">
+                    <span>이용안내</span>
+                    <i class="arrow-icon">▼</i>
+                </div>
+                <ul class="submenu">
+                    <li><a href="usage.html#section-fees" onclick="toggleSidebar()">이용요금</a></li>
+                    <li><a href="usage.html#section-hours" onclick="toggleSidebar()">운영시간</a></li>
+                    <li><a href="usage.html#section-location" onclick="toggleSidebar()">오시는길</a></li>
+                    <li><a href="usage.html#section-shuttle" onclick="toggleSidebar()">셔틀버스안내</a></li>
+                </ul>
+            </li>
+
+            <li class="menu-item">
+                <div class="menu-link" onclick="toggleSubmenu(this)">
+                    <span>컨텐츠모음</span>
+                    <i class="arrow-icon">▼</i>
+                </div>
+                <ul class="submenu">
+                    <li><a href="contents.html#section-instagram" onclick="toggleSidebar()">인스타그램</a></li>
+                    <li><a href="contents.html#section-landscape" onclick="toggleSidebar()">남산풍경</a></li>
+                    <li><a href="contents.html#section-namsan-tour" onclick="toggleSidebar()">남산관광</a></li>
+                    <li><a href="contents.html#section-korea-tour" onclick="toggleSidebar()">대한민국 관광정보</a></li>
+                </ul>
+            </li>
+
+            <li class="menu-item">
+                <div class="menu-link" onclick="toggleSubmenu(this)">
+                    <span>고객센터</span>
+                    <i class="arrow-icon">▼</i>
+                </div>
+                <ul class="submenu">
+                    <li><a href="customer.html#section-faq" onclick="toggleSidebar()">FAQ (자주묻는질문)</a></li>
+                    <li><a href="customer.html#section-notice" onclick="toggleSidebar()">공지사항</a></li>
+                    <li><a href="customer.html#section-csr" onclick="toggleSidebar()">사회공헌활동</a></li>
+                </ul>
+            </li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <div class="social-links">
+                <a href="#" class="social-icon instagram" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-icon facebook" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social-icon naver" aria-label="Naver Blog">N</a>
+                <a href="#" class="social-icon youtube" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </nav>
+
     <!-- Header -->
     <header class="main-header">
         <div class="header-left">
-            <img src="logo.png" alt="남산케이블카 로고" class="header-logo">
-        </div>
-        <div class="header-right">
-            <!-- Weather Widget -->
-            <!-- Weather Widget -->
-            <div class="weather-widget">
-                <div class="weather-date" id="weather-date">2026.02.04 (화)</div>
-                <div class="weather-location">남산</div>
-                <div class="weather-main">
-                    <span class="weather-icon" id="weather-icon">☀️</span>
-                    <span class="weather-temp" id="weather-temp">-0.3°C</span>
-                </div>
-                <div class="weather-detail" id="weather-wind">바람 서북서 2.1m/s</div>
-            </div>
-            <!-- Menu Button -->
+            <!-- Menu Button (Moved before Logo) -->
             <button class="menu-btn" aria-label="메뉴 열기">
                 <span class="menu-line"></span>
                 <span class="menu-line"></span>
                 <span class="menu-line"></span>
             </button>
+
+            <!-- Logo (Text) -->
+            <!-- Logo (Image) -->
+            <a href="index.html" class="header-logo-link" aria-label="메인으로 이동">
+                <img src="logo.png" alt="남산케이블카" class="header-logo">
+            </a>
+        </div>
+
+        <!-- Global Navigation (Centered) -->
+        <nav class="header-gnb">
+            <ul class="gnb-list">
+                <li><a href="#">남산케이블카</a></li>
+                <li><a href="usage.html">이용안내</a></li>
+                <li><a href="contents.html">컨텐츠모음</a></li>
+                <li><a href="customer.html">고객센터</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-right">
+            <!-- Status Dashboard (Below Menu Button) -->
+            <!-- Status Dashboard Moved to Body -->
         </div>
     </header>
 
     <!-- Sidebar Menu -->
     <div class="sidebar-overlay"></div>
-    <nav class="sidebar-menu">
-        <button class="close-btn" aria-label="메뉴 닫기">&times;</button>
-        <div class="sidebar-content">
-            <ul class="menu-list">
-                <li class="menu-item">
-                    <button class="menu-title">남산케이블카</button>
-                    <ul class="submenu">
-                        <li><a href="#">소개</a></li>
-                        <li><a href="#">역사</a></li>
-                        <li><a href="#">오시는 길</a></li>
-                    </ul>
-                </li>
-                <li class="menu-item">
-                    <button class="menu-title">이용안내</button>
-                    <ul class="submenu">
-                        <li><a href="#">운행시간</a></li>
-                        <li><a href="#">요금안내</a></li>
-                        <li><a href="#">할인정보</a></li>
-                    </ul>
-                </li>
-                <li class="menu-item">
-                    <button class="menu-title">컨텐츠모음</button>
-                    <ul class="submenu">
-                        <li><a href="#">포토갤러리</a></li>
-                        <li><a href="#">야경투어</a></li>
-                        <li><a href="#">이벤트</a></li>
-                    </ul>
-                </li>
-                <li class="menu-item">
-                    <button class="menu-title">고객센터</button>
-                    <ul class="submenu">
-                        <li><a href="#">공지사항</a></li>
-                        <li><a href="#">FAQ</a></li>
-                        <li><a href="#">문의하기</a></li>
-                    </ul>
-                </li>
-            </ul>
+    <nav class="sidebar-menu" id="sidebar">
+        <div class="sidebar-header">
+            <span class="sidebar-title">MENU</span>
+            <button class="close-btn" onclick="toggleSidebar()">✕</button>
         </div>
+
+        <ul class="menu-list">
+
+            <li class="menu-item">
+                <div class="menu-link" onclick="toggleSubmenu(this)">
+                    <span>남산케이블카</span>
+                    <span class="arrow-icon">▼</span>
+                </div>
+                <ul class="submenu">
+                    <li><a href="index.html#act-1" onclick="toggleSidebar()">홈 (메인)</a></li>
+                    <li><a href="index.html#act-2" onclick="toggleSidebar()">관광명소</a></li>
+                    <li><a href="index.html#act-3" onclick="toggleSidebar()">인스타그램</a></li>
+                    <li><a href="index.html#act-history" onclick="toggleSidebar()">히스토리</a></li>
+                    <li><a href="index.html#act-safety" onclick="toggleSidebar()">안전 시스템</a></li>
+                </ul>
+            </li>
+
+            <li class="menu-item">
+                <div class="menu-link" onclick="toggleSubmenu(this)">
+                    <span>이용안내</span>
+                    <span class="arrow-icon">▼</span>
+                </div>
+                <ul class="submenu">
+                    <li><a href="usage.html#section-fees" onclick="toggleSidebar()">이용요금</a></li>
+                    <li><a href="usage.html#section-hours" onclick="toggleSidebar()">운영시간</a></li>
+                    <li><a href="usage.html#section-location" onclick="toggleSidebar()">오시는 길</a></li>
+                    <li><a href="usage.html#section-shuttle" onclick="toggleSidebar()">셔틀버스 안내</a></li>
+                </ul>
+            </li>
+
+            <li class="menu-item">
+                <div class="menu-link" onclick="toggleSubmenu(this)">
+                    <span>컨텐츠 모음</span>
+                    <span class="arrow-icon">▼</span>
+                </div>
+                <ul class="submenu">
+                    <li><a href="contents.html#section-instagram" onclick="toggleSidebar()">인스타그램</a></li>
+                    <li><a href="contents.html#section-landscape" onclick="toggleSidebar()">남산 풍경</a></li>
+                    <li><a href="contents.html#section-namsan-tour" onclick="toggleSidebar()">남산 관광</a></li>
+                    <li><a href="contents.html#section-korea-tour" onclick="toggleSidebar()">대한민국 관광정보</a></li>
+                </ul>
+            </li>
+
+            <li class="menu-item">
+                <div class="menu-link" onclick="toggleSubmenu(this)">
+                    <span>고객센터</span>
+                    <span class="arrow-icon">▼</span>
+                </div>
+                <ul class="submenu">
+                    <li><a href="customer.html#section-faq" onclick="toggleSidebar()">자주 묻는 질문 (FAQ)</a></li>
+                    <li><a href="customer.html#section-notice" onclick="toggleSidebar()">공지사항</a></li>
+                    <li><a href="customer.html#section-csr" onclick="toggleSidebar()">사회공헌활동</a></li>
+                </ul>
+            </li>
+
+        </ul>
+
         <div class="sidebar-footer">
+            <p class="sns-title"
+                style="color: rgba(255,255,255,0.5); font-size: 0.9rem; margin-bottom: 15px; padding-left: 5px;">Follow
+                Us</p>
             <div class="social-links">
-                <a href="#" aria-label="Instagram">📷</a>
-                <a href="#" aria-label="YouTube">▶️</a>
-                <a href="#" aria-label="Facebook">📘</a>
+                <a href="#" class="social-icon instagram" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-icon facebook" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social-icon naver" aria-label="Naver Blog">N</a>
+                <a href="#" class="social-icon youtube" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
             </div>
         </div>
     </nav>
@@ -109,108 +218,406 @@
     <div id="scroll-container">
         <!-- ACT 1: 탑승 대기 -->
         <section class="act" id="act-1">
-            <div class="cablecar-frame">
+            <div class="main-visual-content">
                 <div class="main-message-wrapper">
                     <h1 class="main-message" id="main-message">남산의 하늘길을 따라<br>서울을 만나다</h1>
+                    <p class="main-message-sub">계절마다 다르게 피어나는 남산의 풍경 위로,<br>잊지 못할 낭만과 소중한 추억을 선물합니다</p>
                 </div>
-                <div class="frame-border">
-                    <svg viewBox="0 0 600 400" class="frame-svg">
-                        <!-- Cable (Static, Extended) -->
-                        <line x1="0" y1="50" x2="600" y2="50" stroke="rgba(255,255,255,0.4)" stroke-width="3" />
 
-                        <!-- Cabin Group (Animated) -->
-                        <g id="cabin-group">
-                            <line x1="300" y1="50" x2="300" y2="100" stroke="rgba(255,255,255,0.6)" stroke-width="4" />
-                            <!-- Hanger -->
-                            <rect x="200" y="100" width="200" height="150" rx="20" fill="none"
-                                stroke="rgba(255,255,255,0.6)" stroke-width="4" /> <!-- Body -->
-                            <rect x="220" y="130" width="160" height="90" rx="10" fill="none"
-                                stroke="rgba(255,255,255,0.3)" stroke-width="2" /> <!-- Window -->
-                        </g>
-                    </svg>
-                </div>
-                <div class="frame-content">
-                    <p class="sub-message">스크롤하여 여정을 시작하세요</p>
+                <!-- Operation Status Bar (New Design - Moved Inside Act 1) -->
+                <!-- Operation Status Bar (Renewal) -->
+                <div class="status-bar-container">
+                    <div class="status-bar">
+
+                        <div class="info-item">
+                            <span class="small-label date" id="current-date-display">2026.02.12</span>
+                            <div class="weather-group">
+                                <span class="weather-icon">☀️</span>
+                                <span class="temp">12°C</span>
+                            </div>
+                            <span class="small-desc">바람 2m/s | 체감 10°C</span>
+                        </div>
+
+                        <div class="divider"></div>
+
+                        <div class="info-item">
+                            <span class="small-label">운영시간</span>
+                            <strong class="big-value">10:00 ~ 23:00</strong>
+                        </div>
+
+                        <div class="divider"></div>
+
+                        <div class="info-item">
+                            <span class="small-label">매표마감</span>
+                            <strong class="big-value">22:30</strong>
+                        </div>
+
+                        <div class="divider"></div>
+
+                        <div class="info-item">
+                            <span class="status-text active">운행중</span>
+                            <span class="small-desc">(정상 운행 중입니다)</span>
+                        </div>
+
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- ACT 2: 상승 시작 -->
-        <section class="act" id="act-2">
-            <div class="act-content glass-card">
-                <span class="act-label">ASCENDING</span>
-                <h2>도심 위로 떠오르는 순간</h2>
-                <p>창 밖으로 펼쳐지는 서울의 풍경<br>고층 빌딩 숲이 점점 작아집니다</p>
+        <!-- ACT 2: 남산 관광명소 안내 (Updated) -->
+        <!-- ACT 2: 남산 관광명소 안내 (Updated) -->
+        <!-- ACT 2: 남산 관광명소 안내 (Full Screen Renewal) -->
+        <section id="act-2" class="landmark-fullscreen">
+            <div class="bg-image" id="landmark-bg" style="background-image: url('gallery_sunset.png');">
+            </div>
+            <div class="bg-overlay"></div>
+            <div class="fullscreen-container">
+
+                <div class="landmark-info">
+                    <h2 id="lm-title" class="lm-title">N서울타워</h2>
+                    <p id="lm-desc" class="lm-desc">
+                        서울의 가장 높은 곳에서 만나는 360도 파노라마 뷰.<br>
+                        계절마다 옷을 갈아입는 남산의 아름다운 전경을 감상해보세요.
+                    </p>
+
+                    <div class="lm-specs" id="lm-specs">
+                        <span>도착 고도 <strong>해발 479m</strong></span>
+                        <span class="divider">|</span>
+                        <span>탑승 시간 <strong>편도 약 3분</strong></span>
+                        <span class="divider">|</span>
+                        <span>추천 시간 <strong>일몰 ~ 야경</strong></span>
+                    </div>
+                </div>
+
+                <div class="landmark-nav">
+                    <ul id="lm-menu">
+                        <li class="menu-btn active" onclick="changeLandmark(0)">
+                            <span class="nav-title">N서울타워</span>
+                            <p class="nav-sub">하늘과 맞닿은 서울의 랜드마크</p>
+                        </li>
+                        <li class="menu-btn" onclick="changeLandmark(1)">
+                            <span class="nav-title">사랑의 자물쇠</span>
+                            <p class="nav-sub">영원한 사랑을 약속하는 곳</p>
+                        </li>
+                        <li class="menu-btn" onclick="changeLandmark(2)">
+                            <span class="nav-title">남산 팔각정</span>
+                            <p class="nav-sub">전통과 자연이 어우러진 쉼터</p>
+                        </li>
+                    </ul>
+                </div>
+
             </div>
         </section>
 
-        <!-- ACT 3: 정상 도달 -->
+
+        <!-- ACT 3: 인스타그램 -->
         <section class="act" id="act-3">
-            <div class="act-content glass-card">
-                <span class="act-label">SUMMIT</span>
-                <h2>262m, 서울이 한눈에</h2>
-                <p>남산타워와 함께하는 360도 파노라마<br>수천만 불빛이 수놓는 야경의 향연</p>
+            <div class="act-content">
+
+                <h2>인스타그램</h2>
+                <p class="act-intro-desc">오늘의 남산, 인스타그램에서 만나는 생생한 순간들</p>
+            </div>
+            <div class="instagram-full-wrapper">
+                <div class="instagram-grid">
+                    <!-- Set 1 -->
+                    <div class="insta-item">
+                        <img src="Insta01.png" alt="남산 석양">
+                        <div class="insta-overlay">
+                            <span class="heart-icon">❤️</span>
+                            <span class="like-count">1.5k</span>
+                        </div>
+                    </div>
+                    <div class="insta-item">
+                        <img src="Insta02.png" alt="사랑의 자물쇠">
+                        <div class="insta-overlay">
+                            <span class="heart-icon">❤️</span>
+                            <span class="like-count">3.2k</span>
+                        </div>
+                    </div>
+                    <div class="insta-item">
+                        <img src="Insta03.png" alt="서울 야경">
+                        <div class="insta-overlay">
+                            <span class="heart-icon">❤️</span>
+                            <span class="like-count">2.8k</span>
+                        </div>
+                    </div>
+                    <div class="insta-item">
+                        <img src="Insta04.png" alt="케이블카">
+                        <div class="insta-overlay">
+                            <span class="heart-icon">❤️</span>
+                            <span class="like-count">1.1k</span>
+                        </div>
+                    </div>
+                    <div class="insta-item">
+                        <img src="Insta01.png" alt="남산 전경">
+                        <div class="insta-overlay">
+                            <span class="heart-icon">❤️</span>
+                            <span class="like-count">980</span>
+                        </div>
+                    </div>
+                    <div class="insta-item">
+                        <img src="Insta02.png" alt="자물쇠 광장">
+                        <div class="insta-overlay">
+                            <span class="heart-icon">❤️</span>
+                            <span class="like-count">4.5k</span>
+                        </div>
+                    </div>
+                    <div class="insta-item">
+                        <img src="Insta03.png" alt="케이블카 운행">
+                        <div class="insta-overlay">
+                            <span class="heart-icon">❤️</span>
+                            <span class="like-count">1.7k</span>
+                        </div>
+                    </div>
+                    <div class="insta-item">
+                        <img src="Insta04.png" alt="로고">
+                        <div class="insta-overlay">
+                            <span class="heart-icon">❤️</span>
+                            <span class="like-count">2.1k</span>
+                        </div>
+                    </div>
+                    <!-- Set 2 (Duplicates) -->
+                    <div class="insta-item">
+                        <img src="Insta01.png" alt="남산 석양">
+                        <div class="insta-overlay">
+                            <span class="heart-icon">❤️</span>
+                            <span class="like-count">1.5k</span>
+                        </div>
+                    </div>
+                    <div class="insta-item">
+                        <img src="Insta02.png" alt="사랑의 자물쇠">
+                        <div class="insta-overlay">
+                            <span class="heart-icon">❤️</span>
+                            <span class="like-count">3.2k</span>
+                        </div>
+                    </div>
+                    <div class="insta-item">
+                        <img src="Insta03.png" alt="서울 야경">
+                        <div class="insta-overlay">
+                            <span class="heart-icon">❤️</span>
+                            <span class="like-count">2.8k</span>
+                        </div>
+                    </div>
+                    <div class="insta-item">
+                        <img src="Insta04.png" alt="케이블카">
+                        <div class="insta-overlay">
+                            <span class="heart-icon">❤️</span>
+                            <span class="like-count">1.1k</span>
+                        </div>
+                    </div>
+                    <div class="insta-item">
+                        <img src="Insta01.png" alt="남산 전경">
+                        <div class="insta-overlay">
+                            <span class="heart-icon">❤️</span>
+                            <span class="like-count">980</span>
+                        </div>
+                    </div>
+                    <div class="insta-item">
+                        <img src="Insta02.png" alt="자물쇠 광장">
+                        <div class="insta-overlay">
+                            <span class="heart-icon">❤️</span>
+                            <span class="like-count">4.5k</span>
+                        </div>
+                    </div>
+                    <div class="insta-item">
+                        <img src="Insta03.png" alt="케이블카 운행">
+                        <div class="insta-overlay">
+                            <span class="heart-icon">❤️</span>
+                            <span class="like-count">1.7k</span>
+                        </div>
+                    </div>
+                    <div class="insta-item">
+                        <img src="Insta04.png" alt="로고">
+                        <div class="insta-overlay">
+                            <span class="heart-icon">❤️</span>
+                            <span class="like-count">2.1k</span>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
-        <!-- ACT 4: 체험 가치 -->
-        <section class="act" id="act-4">
-            <div class="gallery-grid">
-                <div class="gallery-item glass-card">
-                    <img src="gallery_sunset.png" alt="석양">
-                    <div class="gallery-caption">황금빛 석양</div>
+        <!-- ACT 4: 히스토리 -->
+        <section class="act" id="act-history">
+            <div class="act-content">
+
+                <div class="history-intro-grid">
+                    <div class="history-text-box">
+                        <h2 class="history-main-title">서울의 시간을 잇는 연결</h2>
+
+                        <h3 class="history-sub-header">대한민국 최초의 여객용 케이블카, 그 자부심의 역사</h3>
+
+                        <p class="history-content">
+                            1962년 5월 12일 개통한 서울 남산 케이블카는 <br>
+                            60년이 넘는 시간 동안 서울의 변화와 함께해 온 대표적인 도심 관광 시설입니다. <br>
+                            남산을 오르는 가장 상징적인 이동 수단으로 자리 잡았으며, <br>
+                            서울 시민은 물론 국내외 관광객에게도 익숙한 풍경이 되었습니다. <br>
+                            단순한 교통수단을 넘어, 서울의 성장과 관광 역사를 함께 기록해 <br>
+                            온 살아있는 도시 유산이자 남산을 찾는 여정의 시작점으로 기능하고 있습니다.
+                        </p>
+
+                        <div class="history-timeline">
+                            <div class="timeline-item">
+                                <span class="year">1962.05</span>
+                                <span class="event">대한민국 최초 여객용 케이블카 개통 (궤도 연장 605m)</span>
+                            </div>
+                            <div class="timeline-item">
+                                <span class="year">1984.09</span>
+                                <span class="event">남산 케이블카 시설 대규모 현대화 보수 공사 완료</span>
+                            </div>
+                            <div class="timeline-item">
+                                <span class="year">2008.12</span>
+                                <span class="event">노후 객차 교체 및 3세대 대형 객차(48인승) 도입</span>
+                            </div>
+                            <div class="timeline-item">
+                                <span class="year">2022.05</span>
+                                <span class="event">개통 60주년 기념 디지털 역사 아카이브 구축</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="history-image">
+                        <img src="HISTORY.jpeg" alt="남산과 서울 시내 전경" class="cablecar-illust">
+                    </div>
                 </div>
-                <div class="gallery-item glass-card">
-                    <img src="gallery_night_view.png" alt="야경">
-                    <div class="gallery-caption">밤의 서울</div>
-                </div>
-                <div class="gallery-item glass-card">
-                    <img src="gallery_love_locks.png" alt="사랑의 자물쇠">
-                    <div class="gallery-caption">사랑의 자물쇠</div>
-                </div>
-            </div>
-            <div class="act-content center">
-                <h2>특별한 순간을 남산에서</h2>
+
+
             </div>
         </section>
 
-        <!-- ACT 5: 예약 유도 -->
-        <section class="act" id="act-5">
-            <div class="cta-container glass-card">
-                <span class="act-label">EXPERIENCE</span>
-                <h2>지금 바로 탑승하세요</h2>
-                <p>잊지 못할 추억의 시작</p>
-                <a href="#" class="cta-button">티켓 예약하기</a>
+        <!-- ACT 5: Safety & Specs -->
+        <!-- ACT 5: Safety & Specs -->
+        <section id="act-safety" class="act safety-section" style="padding: 150px 0;">
+            <!-- Added inline padding for now, will move to CSS -->
+            <div class="safety-container">
+
+                <div class="safety-left">
+
+                    <h2 class="safety-title">데이터로 증명하는<br>압도적인 안전 기준</h2>
+                    <p class="safety-desc">
+                        남산케이블카는 단순한 이동 수단을 넘어, 고객의 안전을 최우선 가치로 삼고 있습니다.<br>
+                        국제 안전 기준을 뛰어넘는 첨단 시스템으로 가장 편안한 비행을 약속합니다.
+                    </p>
+
+                    <div class="live-status">
+                        <div class="status-item">
+                            <span class="status-label">실시간 풍속</span>
+                            <span class="status-value">3.5 <small>m/s</small></span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">운행 상태</span>
+                            <span class="status-value active">정상 운행 중</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="safety-right-box">
+                    <h3 class="box-title">시설 안내</h3>
+
+                    <div class="facility-list">
+                        <div class="facility-row">
+                            <span class="floor">3F</span>
+                            <div class="fac-info">
+                                <strong>승강장</strong>
+                                <p>케이블카 탑승 및 하차장</p>
+                            </div>
+                        </div>
+                        <div class="facility-row">
+                            <span class="floor">2F</span>
+                            <div class="fac-info">
+                                <strong>대합실 · 편의시설</strong>
+                                <p>매점, 전시장, 수유실 및 휴게 공간</p>
+                            </div>
+                        </div>
+                        <div class="facility-row">
+                            <span class="floor">1F</span>
+                            <div class="fac-info">
+                                <strong>매표소 · 음식점</strong>
+                                <p>입장 및 식사 공간</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
             </div>
         </section>
-    </div>
 
-    <!-- Altitude Indicator -->
-    <div class="altitude-indicator">
-        <div class="altitude-value">
-            <span id="altitude-number">0</span>
-            <span class="altitude-unit">m</span>
-        </div>
-        <div class="altitude-bar">
-            <div class="altitude-progress" id="altitude-progress"></div>
-        </div>
-        <div class="altitude-arrow">▲</div>
-        <div class="altitude-label">스크롤 UP</div>
-    </div>
+        <!-- Separate Footer Section -->
+        <footer class="safety-footer">
+            <div class="footer-left">
+                <p class="footer-title">남산케이블카</p>
+                <p>서울특별시 중구 소파로 83 (예장동)</p>
+                <p>Tel. 02-753-2403</p>
+                <p>Fax. 02-753-2404</p>
+                <p class="copyright">Copyright © Namsan Cable Car. All rights reserved.</p>
+            </div>
+            <div class="footer-right">
+                <a href="#" class="social-icon" aria-label="Instagram">Instagram</a>
+                <a href="#" class="social-icon" aria-label="Facebook">Facebook</a>
+                <a href="#" class="social-icon" aria-label="YouTube">YouTube</a>
+            </div>
+        </footer>
 
-    <!-- Operation Status Bar -->
-    <div class="operation-bar">
-        <div class="operation-content">
-            <span class="operation-status" id="operation-status">
-                <span class="status-dot running"></span>
-                현재 정상 운행중
-            </span>
-            <span class="operation-divider">|</span>
-            <span class="operation-hours" id="operation-hours">운행시간: 10:00 ~ 23:00</span>
-        </div>
-    </div>
 
-    <script src="app.js"></script>
+        <!-- Operation Info Modal -->
+        <div class="modal-overlay" id="operation-modal">
+            <div class="modal-content glass-card">
+                <button class="modal-close-btn" id="op-modal-close">&times;</button>
+                <h2 class="modal-title">케이블카 운행정보</h2>
+                <div class="operation-table-wrapper">
+                    <table class="operation-table">
+                        <colgroup>
+                            <col style="width: 35%">
+                            <col style="width: 65%">
+                        </colgroup>
+                        <tbody>
+                            <tr>
+                                <th>실시간 운행정보</th>
+                                <td><span class="status-badge running" id="modal-status-badge">정상운행 중</span></td>
+                            </tr>
+                            <tr>
+                                <th>운영시간</th>
+                                <td>10:00 ~ 23:00</td>
+                            </tr>
+                            <tr>
+                                <th>휴장일</th>
+                                <td>연중무휴</td>
+                            </tr>
+                            <tr>
+                                <th>안내사항</th>
+                                <td class="text-left">
+                                    기상 악화 시 운행이 중단될 수 있습니다.<br>
+                                    마지막 발권은 마감 30분 전까지 가능합니다.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="modal-note">* 기상 상황에 따라 운행이 조기 종료될 수 있습니다.</p>
+            </div>
+        </div>
+
+        <!-- Scroll Spy Navigator -->
+        <!-- Section Nav (User Provided Design) -->
+        <nav id="section-nav" class="section-nav">
+            <div class="nav-line-bg"></div>
+
+            <div class="nav-progress-line" id="nav-progress"></div>
+
+            <div class="nav-marker" id="nav-marker">
+                <img src="logo.png" alt="Logo" class="nav-marker-logo">
+                <span id="nav-altitude" class="nav-altitude-text">해발 100m</span>
+            </div>
+
+            <div class="nav-dots-container">
+                <a href="#act-1" class="nav-dot active" data-index="0"><span class="tooltip">홈</span></a>
+                <a href="#act-2" class="nav-dot" data-index="1"><span class="tooltip">관광명소</span></a>
+                <a href="#act-3" class="nav-dot" data-index="2"><span class="tooltip">인스타그램</span></a>
+                <a href="#act-history" class="nav-dot" data-index="3"><span class="tooltip">히스토리</span></a>
+                <a href="#act-safety" class="nav-dot" data-index="4"><span class="tooltip">안전섹션</span></a>
+            </div>
+        </nav>
+
+        <script src="script.js"></script>
 </body>
 
 </html>

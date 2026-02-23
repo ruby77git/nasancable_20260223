@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>컨텐츠모음 | 남산케이블카</title>
+    <meta name="description" content="남산케이블카의 생생한 현장과 아름다운 풍경을 만나보세요.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- GSAP & Lenis -->
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.0.42/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="contents.css">
+</head>
+
+<body class="usage-page-light">
+
+    <!-- Header -->
+    <header class="main-header">
+        <div class="header-left">
+            <button class="menu-btn" aria-label="메뉴 열기">
+                <span class="menu-line"></span>
+                <span class="menu-line"></span>
+                <span class="menu-line"></span>
+            </button>
+            <!-- Logo (Image) -->
+            <a href="index.html" class="header-logo-link" aria-label="메인으로 이동">
+                <img src="logo.png" alt="남산케이블카" class="header-logo">
+            </a>
+        </div>
+
+        <nav class="header-gnb">
+            <ul class="gnb-list">
+                <li><a href="index.html">남산케이블카</a></li>
+                <li><a href="usage.html">이용안내</a></li>
+                <li><a href="contents.html" class="active">컨텐츠모음</a></li>
+                <li><a href="customer.html">고객센터</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-right">
+        </div>
+    </header>
+
+    <!-- Sidebar Menu -->
+    <div class="sidebar-overlay"></div>
+    <nav class="sidebar-menu" id="sidebar">
+        <div class="sidebar-header">
+            <span class="sidebar-title">MENU</span>
+            <button class="close-btn" onclick="toggleSidebar()">✕</button>
+        </div>
+
+        <ul class="menu-list">
+            <li class="menu-item">
+                <div class="menu-link" onclick="toggleSubmenu(this)">
+                    <a href="index.html" class="menu-category-link">남산케이블카</a>
+                    <div class="arrow-wrapper">
+                        <i class="arrow-icon">▼</i>
+                    </div>
+                </div>
+                <ul class="submenu">
+                    <li><a href="index.html#act-1" onclick="toggleSidebar()">홈</a></li>
+                    <li><a href="index.html#act-2" onclick="toggleSidebar()">관광명소</a></li>
+                    <li><a href="index.html#act-3" onclick="toggleSidebar()">인스타그램</a></li>
+                    <li><a href="index.html#act-history" onclick="toggleSidebar()">히스토리</a></li>
+                    <li><a href="index.html#act-safety" onclick="toggleSidebar()">안전섹션</a></li>
+                </ul>
+            </li>
+
+            <li class="menu-item">
+                <div class="menu-link" onclick="toggleSubmenu(this)">
+                    <a href="usage.html" class="menu-category-link">이용안내</a>
+                    <div class="arrow-wrapper">
+                        <i class="arrow-icon">▼</i>
+                    </div>
+                </div>
+                <ul class="submenu">
+                    <li><a href="usage.html#section-fees" onclick="toggleSidebar()">이용요금</a></li>
+                    <li><a href="usage.html#section-hours" onclick="toggleSidebar()">운영시간</a></li>
+                    <li><a href="usage.html#section-location" onclick="toggleSidebar()">오시는길</a></li>
+                    <li><a href="usage.html#section-shuttle" onclick="toggleSidebar()">셔틀버스안내</a></li>
+                </ul>
+            </li>
+
+            <li class="menu-item">
+                <div class="menu-link" onclick="toggleSubmenu(this)">
+                    <a href="contents.html" class="menu-category-link">컨텐츠모음</a>
+                    <div class="arrow-wrapper">
+                        <i class="arrow-icon">▼</i>
+                    </div>
+                </div>
+                <ul class="submenu">
+                    <li><a href="contents.html#section-instagram" onclick="toggleSidebar()">인스타그램</a></li>
+                    <li><a href="contents.html#section-landscape" onclick="toggleSidebar()">남산풍경</a></li>
+                    <li><a href="contents.html#section-namsan-tour" onclick="toggleSidebar()">남산관광</a></li>
+                    <li><a href="contents.html#section-korea-tour" onclick="toggleSidebar()">대한민국 관광정보</a></li>
+                </ul>
+            </li>
+
+            <li class="menu-item">
+                <div class="menu-link" onclick="toggleSubmenu(this)">
+                    <a href="customer.html" class="menu-category-link">고객센터</a>
+                    <div class="arrow-wrapper">
+                        <i class="arrow-icon">▼</i>
+                    </div>
+                </div>
+                <ul class="submenu">
+                    <li><a href="customer.html#section-faq" onclick="toggleSidebar()">FAQ (자주묻는질문)</a></li>
+                    <li><a href="customer.html#section-notice" onclick="toggleSidebar()">공지사항</a></li>
+                    <li><a href="customer.html#section-csr" onclick="toggleSidebar()">사회공헌활동</a></li>
+                </ul>
+            </li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <div class="social-links">
+                <a href="#" class="social-icon instagram" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-icon facebook" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social-icon naver" aria-label="Naver Blog">N</a>
+                <a href="#" class="social-icon youtube" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Content -->
+    <div id="scroll-container">
+
+        <section class="page-title-section">
+            <h1 class="page-title">컨텐츠모음</h1>
+            <p class="page-desc">남산의 다양한 모습을 사진과 영상으로 만나보세요.</p>
+        </section>
+
+        <!-- Sticky Navigation for Sections -->
+        <div class="sticky-nav-wrapper">
+            <a href="#section-instagram" class="tab-link active">인스타그램</a>
+            <a href="#section-landscape" class="tab-link">남산풍경</a>
+            <a href="#section-namsan-tour" class="tab-link">남산관광</a>
+            <a href="#section-korea-tour" class="tab-link">대한민국관광정보</a>
+            </nav>
+        </div>
+
+        <div class="usage-content-wrapper">
+
+            <!-- 1. Instagram Section -->
+            <section id="section-instagram" class="usage-section"
+                style="background-color: #222; padding: 80px 20px; border-radius: 20px;">
+                <div class="section-header">
+                    <span class="section-subtitle" style="color: #ffc107;">INSTAGRAM</span>
+                    <h2 style="color: #fff;">인스타그램</h2>
+                    <p style="color: rgba(255, 255, 255, 0.7);">방문객들이 직접 담은 남산케이블카의 생생한 순간들입니다.</p>
+                </div>
+
+                <div class="instagram-full-wrapper" style="margin-top: 2rem;">
+                    <div class="instagram-grid">
+                        <!-- Set 1 (8 Items Fixed) -->
+                        <div class="insta-item">
+                            <img src="Insta01.png" alt="인스타그램 이미지 1">
+                            <div class="insta-overlay">
+                                <i class="fab fa-instagram insta-icon"></i>
+                                <span class="like-count">View on Instagram</span>
+                            </div>
+                        </div>
+                        <div class="insta-item">
+                            <img src="Insta02.png" alt="인스타그램 이미지 2">
+                            <div class="insta-overlay">
+                                <i class="fab fa-instagram insta-icon"></i>
+                                <span class="like-count">View on Instagram</span>
+                            </div>
+                        </div>
+                        <div class="insta-item">
+                            <img src="Insta03.png" alt="인스타그램 이미지 3">
+                            <div class="insta-overlay">
+                                <i class="fab fa-instagram insta-icon"></i>
+                                <span class="like-count">View on Instagram</span>
+                            </div>
+                        </div>
+                        <div class="insta-item">
+                            <img src="Insta04.png" alt="인스타그램 이미지 4">
+                            <div class="insta-overlay">
+                                <i class="fab fa-instagram insta-icon"></i>
+                                <span class="like-count">View on Instagram</span>
+                            </div>
+                        </div>
+                        <div class="insta-item">
+                            <img src="Insta01.png" alt="인스타그램 이미지 1">
+                            <div class="insta-overlay">
+                                <i class="fab fa-instagram insta-icon"></i>
+                                <span class="like-count">View on Instagram</span>
+                            </div>
+                        </div>
+                        <div class="insta-item">
+                            <img src="Insta02.png" alt="인스타그램 이미지 2">
+                            <div class="insta-overlay">
+                                <i class="fab fa-instagram insta-icon"></i>
+                                <span class="like-count">View on Instagram</span>
+                            </div>
+                        </div>
+                        <div class="insta-item">
+                            <img src="Insta03.png" alt="인스타그램 이미지 3">
+                            <div class="insta-overlay">
+                                <i class="fab fa-instagram insta-icon"></i>
+                                <span class="like-count">View on Instagram</span>
+                            </div>
+                        </div>
+                        <div class="insta-item">
+                            <img src="Insta04.png" alt="인스타그램 이미지 4">
+                            <div class="insta-overlay">
+                                <i class="fab fa-instagram insta-icon"></i>
+                                <span class="like-count">View on Instagram</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Instagram Link Button -->
+                <div class="insta-btn-wrapper" style="text-align: center; margin-top: 40px;">
+                    <a href="https://www.instagram.com/namsancablecar" target="_blank" class="insta-link-btn">
+                        <i class="fab fa-instagram"></i> 인스타그램 바로가기
+                    </a>
+                </div>
+            </section>
+
+            <!-- 2. Namsan Landscape Section -->
+            <section id="section-landscape" class="usage-section">
+                <div class="section-header">
+                    <span class="section-subtitle">LANDSCAPE</span>
+                    <h2>남산풍경</h2>
+                    <p>사계절 변화하는 남산의 아름다운 전경을 감상하세요.</p>
+                </div>
+
+                <div class="landscape-gallery-grid">
+
+                    <div class="landscape-item">
+                        <img src="gallery_sunset.png" alt="노을 지는 남산">
+                        <div class="landscape-info">
+                            <h3>황금빛 노을</h3>
+                            <p>하루의 끝자락, 따스하게 물드는 하늘</p>
+                        </div>
+                    </div>
+                    <div class="landscape-item">
+                        <img src="gallery_love_locks.png" alt="자물쇠와 전경">
+                        <div class="landscape-info">
+                            <h3>사랑의 약속</h3>
+                            <p>수많은 사연이 담긴 자물쇠 광장</p>
+                        </div>
+                    </div>
+                    <div class="landscape-item">
+                        <img src="cablecar_illust.png" alt="케이블카 운행 모습">
+                        <div class="landscape-info">
+                            <h3>하늘을 나는 여행</h3>
+                            <p>남산 정상을 향해 오르는 케이블카</p>
+                        </div>
+                    </div>
+                    <div class="landscape-item">
+                        <img src="bg_a_view.png" alt="탁 트인 서울 전경">
+                        <div class="landscape-info">
+                            <h3>서울 파노라마</h3>
+                            <p>한눈에 내려다보이는 서울의 중심</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. Namsan Tourism Section (New) -->
+            <section id="section-namsan-tour" class="usage-section">
+                <div class="section-header">
+                    <!-- Title & Intro -->
+                    <h2 class="namsan-tour-title">지금, 남산이 좋은 이유</h2>
+                    <p class="section-desc-light">추천 코스를 통해 남산의 멋진 모습을 느껴보세요.</p>
+                </div>
+
+                <!-- Recommended Course List -->
+                <div class="tour-course-grid">
+                    <!-- Course 1 -->
+                    <div class="tour-card">
+                        <div class="tour-img-placeholder">
+                            <!-- Image Placeholder -->
+                            <span>Image Placeholder</span>
+                        </div>
+                        <div class="tour-info">
+                            <span class="tour-num">01</span>
+                            <h3>로맨틱 야경 데이트 코스</h3>
+                            <p>서울의 밤풍경을 한눈에 담는 가장 로맨틱한 방법. N서울타워 전망대와 사랑의 자물쇠 광장을 잇는 코스로 연인들에게 최고의 추억을 선사합니다.</p>
+                        </div>
+                    </div>
+
+                    <!-- Course 2 -->
+                    <div class="tour-card">
+                        <div class="tour-img-placeholder">
+                            <span>Image Placeholder</span>
+                        </div>
+                        <div class="tour-info">
+                            <span class="tour-num">02</span>
+                            <h3>남산 둘레길 · 하늘숲길 코스</h3>
+                            <p>도심 속 울창한 숲을 만끽하며 걷는 힐링 로드. 경사가 완만해 누구나 부담 없이 산책하며 남산의 계절감을 가장 가까이서 느낄 수 있습니다.</p>
+                        </div>
+                    </div>
+
+                    <!-- Course 3 -->
+                    <div class="tour-card">
+                        <div class="tour-img-placeholder">
+                            <span>Image Placeholder</span>
+                        </div>
+                        <div class="tour-info">
+                            <span class="tour-num">03</span>
+                            <h3>역사 · 문화 포인트</h3>
+                            <p>백범광장에서 성곽길까지, 서울의 역사와 현대가 공존하는 길. 남산 봉수대 재현 행사 등 아이들과 함께 역사 교육과 나들이를 동시에 즐기기 좋습니다.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. Korea Tourism Info Section (New) -->
+            <section id="section-korea-tour" class="usage-section">
+                <div class="section-header">
+                    <h2 class="section-title">대한민국 관광정보</h2>
+                    <p class="section-desc-light">서울을 넘어 대한민국의 아름다운 명소를 소개합니다.</p>
+                </div>
+
+                <div class="korea-tour-grid">
+                    <!-- BOX 01: Seoul Tourism Info -->
+                    <div class="tour-info-box">
+                        <div class="box-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <h3>남산 관련 다양한 관광정보 확인</h3>
+                        <p>서울관광재단에서 제공하는 남산 및 서울의 최신 관광 정보를 확인해보세요.</p>
+                        <a href="https://korean.visitseoul.net/index" target="_blank" class="tour-btn btn-primary">
+                            <span>서울관광재단 바로가기</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+
+                    <!-- BOX 02: Korea Tourism Info -->
+                    <div class="tour-info-box">
+                        <div class="box-icon">
+                            <i class="fas fa-map-marked-alt"></i>
+                        </div>
+                        <h3>대한민국 관광정보 더보기</h3>
+                        <p>한국관광공사 '대한민국 구석구석'에서 전국의 아름다운 명소를 만나보세요.</p>
+                        <a href="https://korean.visitkorea.or.kr/" target="_blank" class="tour-btn btn-secondary">
+                            <span>대한민국 구석구석 바로가기</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="safety-footer">
+        <div class="footer-left">
+            <p class="footer-title">남산케이블카</p>
+            <p>서울특별시 중구 소파로 83 (예장동)</p>
+            <p>Tel. 02-753-2403</p>
+            <p>Fax. 02-753-2404</p>
+            <p class="copyright">Copyright © Namsan Cable Car. All rights reserved.</p>
+        </div>
+        <div class="footer-right">
+            <a href="#" class="social-icon" aria-label="Instagram">Instagram</a>
+            <a href="#" class="social-icon" aria-label="Facebook">Facebook</a>
+            <a href="#" class="social-icon" aria-label="YouTube">YouTube</a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Simple Sticky Nav Logic (Inline for specific page behavior)
+        const tabs = document.querySelectorAll('.tab-link');
+        const sections = document.querySelectorAll('.usage-section');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 150) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            tabs.forEach(tab => {
+                tab.classList.remove('active');
+                if (tab.getAttribute('href').includes(current)) {
+                    tab.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
+
+<script src="script.js"></script>

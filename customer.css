@@ -1,0 +1,167 @@
+/* Customer Center Page Specific Styles */
+
+/* FAQ Section */
+.faq-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.faq-item {
+    border-bottom: 1px solid #eee;
+    margin-bottom: 10px;
+}
+
+.faq-question {
+    width: 100%;
+    text-align: left;
+    padding: 20px;
+    background: white;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: #333;
+    transition: background-color 0.3s ease;
+}
+
+.faq-question:hover {
+    background-color: #f9f9f9;
+}
+
+.faq-question.active {
+    color: #e74c3c;
+    /* Accent color */
+}
+
+.faq-icon {
+    transition: transform 0.3s ease;
+}
+
+.faq-question.active .faq-icon {
+    transform: rotate(180deg);
+}
+
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+    background: #f8f9fa;
+}
+
+.faq-answer-content {
+    padding: 20px;
+    color: #666;
+    line-height: 1.6;
+}
+
+/* Notice Section */
+.notice-container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.notice-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.notice-table th,
+.notice-table td {
+    padding: 15px;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+}
+
+.notice-table th {
+    background: #f8f9fa;
+    font-weight: 600;
+    color: #333;
+    border-top: 2px solid #333;
+}
+
+.notice-table td.text-left {
+    text-align: left;
+}
+
+.notice-link {
+    text-decoration: none;
+    color: #333;
+    transition: color 0.2s;
+}
+
+.notice-link:hover {
+    color: #e74c3c;
+    text-decoration: underline;
+}
+
+.notice-badge {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.notice-badge.important {
+    background: #ffebee;
+    color: #c62828;
+}
+
+.notice-badge.normal {
+    background: #e3f2fd;
+    color: #1565c0;
+}
+
+/* Responsive Table */
+@media (max-width: 768px) {
+
+    .notice-table th:nth-child(1),
+    .notice-table td:nth-child(1),
+    .notice-table th:nth-child(3),
+    .notice-table td:nth-child(3) {
+        display: none;
+        /* Hide Number and Date on mobile */
+    }
+
+    .notice-table th {
+        font-size: 0.9rem;
+    }
+}
+
+/* Pagination (Visual) */
+.pagination {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 30px;
+}
+
+.page-btn {
+    width: 36px;
+    height: 36px;
+    border: 1px solid #eee;
+    background: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.2s;
+    text-decoration: none;
+    color: #666;
+}
+
+.page-btn:hover {
+    background: #f1f1f1;
+}
+
+.page-btn.active {
+    background: #333;
+    color: white;
+    border-color: #333;
+}
